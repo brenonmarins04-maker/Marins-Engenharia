@@ -2,19 +2,21 @@
 GERADOR DE CARROSSEL — Marins Engenharia
 ========================================
 
-Monta as cartas de um carrossel 1080x1350 (4:5) no padrão visual do
-perfil. Lê um roteiro em JSON e escreve um PNG por carta.
+Monta as cartas de um carrossel 1080x1350 (4:5) a partir de um roteiro
+em JSON, na identidade do site: fundo claro, Raleway, azul #00378A,
+canto reto, traço fino de 1px e o amarelo só como filete de destaque,
+nunca como bloco chapado.
 
   python ferramentas/marketing/carrossel.py roteiros/obra-nova.json
 
 Tipos de carta:
-  capa      foto inteira, véu escuro embaixo, título grande
-  foto      foto no alto, texto embaixo, fundo azul
-  lista     fundo azul, título e passos numerados
-  destaque  fundo azul, uma frase grande
-  fecho     foto inteira, véu, frase e chamada
-
-Reaproveita as medidas e as cores de story.py.
+  capa      foto sangrando no alto, título embaixo no claro
+  foto      foto sangrando, texto embaixo
+  lista     passos numerados, separados por filete
+  destaque  uma frase grande e o parágrafo que a sustenta
+  opcoes    duas colunas comparando tipologias
+  mapa      quarteirão desenhado, com os prédios como retângulos
+  contato   endereço, redes e WhatsApp
 """
 
 import json
@@ -25,8 +27,9 @@ from PIL import Image, ImageDraw
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from story import (  # noqa: E402
-    AMARELO, AZUL_ESC, AZUL_MED, BRANCO, LOGO,
-    ajusta, cartao_foto, escreve_espacado, fonte, largura, quebra,
+    AMARELO, AZUL, AZUL_ESC, AZUL_NEVOA, BRANCO, CINZA, LINHA, LOGO, NEVE,
+    NEVE_2, TINTA, ajusta, cartao_foto, escreve_espacado, fonte, largura,
+    quebra,
 )
 
 RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -38,34 +41,35 @@ MARGEM = 80
 UTIL = L - MARGEM * 2
 
 
-def fundo_azul():
-    img = Image.new("RGB", (L, A), AZUL_ESC)
-    d = ImageDraw.Draw(img)
-    for y in range(A):
-        t = min(1.0, (y / (A * 0.7)) ** 0.9)
-        cor = tuple(round(AZUL_MED[i] + (AZUL_ESC[i] - AZUL_MED[i]) * t) for i in range(3))
-        d.line([(0, y), (L, y)], fill=cor)
-    return img
+def caminho(p):
+    return p if os.path.isabs(p) else os.path.join(RAIZ, p)
 
 
-def chapeu(d, claro=True):
+def base():
+    return Image.new("RGB", (L, A), BRANCO)
+
+
+def chapeu(d, y=52):
     f = fonte(21, "SemiBold")
     txt = "MARINS ENGENHARIA  ·  SÃO CARLOS"
     esp = 4
-    cor = (255, 255, 255, 225) if claro else AZUL_ESC
-    escreve_espacado(d, ((L - largura(d, txt, f, esp)) / 2, 52), txt, f, cor, esp)
+    escreve_espacado(d, ((L - largura(d, txt, f, esp)) / 2, y), txt, f, AZUL, esp)
+
+
+def filete(d, x, y, larg=72):
+    """O único uso do amarelo: um traço curto de 2px."""
+    d.rectangle([x, y, x + larg, y + 2], fill=AMARELO)
 
 
 def marca(img, d, y=None):
-    """Logo + nome no pé da carta."""
-    y = A - 108 if y is None else y
+    y = A - 104 if y is None else y
     try:
         logo = Image.open(LOGO).convert("RGBA")
-        h = 56
+        h = 54
         logo = logo.resize((round(logo.width * h / logo.height), h), Image.LANCZOS)
     except Exception:
         logo = None
-    f1, f2 = fonte(27, "Bold"), fonte(15, "SemiBold")
+    f1, f2 = fonte(26, "Bold"), fonte(14, "SemiBold")
     esp = 3
     larg_txt = max(d.textlength("Marins", font=f1), largura(d, "ENGENHARIA", f2, esp))
     total = (logo.width + 14 if logo else 0) + larg_txt
@@ -73,327 +77,291 @@ def marca(img, d, y=None):
     if logo:
         img.paste(logo, (round(x), y), logo)
         x += logo.width + 14
-    d.text((x, y + 2), "Marins", font=f1, fill=BRANCO)
-    escreve_espacado(d, (x + 2, y + 36), "ENGENHARIA", f2, (255, 255, 255, 215), esp)
+    d.text((x, y + 2), "Marins", font=f1, fill=AZUL_ESC)
+    escreve_espacado(d, (x + 2, y + 34), "ENGENHARIA", f2, CINZA, esp)
 
 
-def veu(img, altura=760, forca=0.93, piso=0.0):
-    """Degradê escuro na base, para o texto sobre foto ficar legível.
-
-    `piso` garante um escurecimento mínimo em toda a faixa: sem ele, a
-    primeira linha do título cai onde o degradê ainda está fraco e o
-    branco briga com o concreto claro da foto.
-    """
-    camada = Image.new("RGBA", (L, A), (0, 0, 0, 0))
-    d = ImageDraw.Draw(camada)
-    for i in range(altura):
-        y = A - altura + i
-        u = i / altura
-        # o piso entra aos poucos no primeiro terço: aplicado de uma vez,
-        # ele desenha uma linha horizontal visível onde a faixa começa
-        entrada = min(1.0, u / 0.35)
-        a = round(255 * min(1.0, piso * entrada + (forca - piso) * u ** 1.5))
-        d.line([(0, y), (L, y)], fill=AZUL_ESC + (a,))
-    return Image.alpha_composite(img.convert("RGBA"), camada).convert("RGB")
+def rotulo_topo(d, texto, x, y):
+    """Rótulo curto em caixa alta, azul, com filete embaixo."""
+    f = fonte(22, "SemiBold")
+    escreve_espacado(d, (x, y), texto, f, AZUL, 4)
+    filete(d, x, y + f.size + 12)
+    return f.size + 14
 
 
-def foto_cheia(caminho):
-    im = Image.open(caminho).convert("RGB")
-    esc = max(L / im.width, A / im.height)
-    im = im.resize((max(1, round(im.width * esc)), max(1, round(im.height * esc))), Image.LANCZOS)
-    e, t = (im.width - L) // 2, (im.height - A) // 2
-    return im.crop((e, t, e + L, t + A))
+def foto_topo(img, caminho_foto, altura):
+    """Foto sangrando de ponta a ponta no alto da carta."""
+    cartao = cartao_foto(caminho_foto, L, altura, raio=0)
+    img.paste(cartao, (0, 0), cartao)
 
 
 # ---------- as cartas ----------
 
 def carta_capa(c):
-    img = veu(foto_cheia(caminho(c["foto"])), 860, 0.96, 0.34)
+    img = base()
+    alt_foto = c.get("altura_foto", 820)
+    foto_topo(img, caminho(c["foto"]), alt_foto)
     d = ImageDraw.Draw(img)
-    chapeu(d)
-    f, linhas = ajusta(d, c["titulo"], UTIL, 96, 56, "Bold", 4)
-    alt = len(linhas) * round(f.size * 1.14)
-    # `nota` avisa quando a imagem é um render, e não o que já existe
-    f_n = fonte(23, "SemiBold") if c.get("nota") else None
-    alt_nota = (f_n.size + 20) if f_n else 0
 
-    y = A - 190 - alt - alt_nota
-    d.rounded_rectangle([MARGEM, y - 44, MARGEM + 110, y - 38], 3, fill=AMARELO)
+    y = alt_foto + 54
+    f, linhas = ajusta(d, c["titulo"], UTIL, 74, 44, "Bold", 3)
+    filete(d, MARGEM, y - 26)
     for ln in linhas:
-        d.text((MARGEM, y), ln, font=f, fill=BRANCO)
-        y += round(f.size * 1.14)
-    if f_n:
-        d.text((MARGEM, y + 14), c["nota"], font=f_n, fill=(196, 208, 228))
+        d.text((MARGEM, y), ln, font=f, fill=AZUL_ESC)
+        y += round(f.size * 1.16)
+    if c.get("nota"):
+        fn = fonte(21, "Regular")
+        d.text((MARGEM, y + 14), c["nota"], font=fn, fill=CINZA)
     marca(img, d)
     return img
 
 
 def carta_foto(c):
-    img = fundo_azul()
+    img = base()
+    alt_foto = c.get("altura_foto", 800)
+    foto_topo(img, caminho(c["foto"]), alt_foto)
     d = ImageDraw.Draw(img)
-    chapeu(d)
-    # foto de ponta a ponta: no feed do celular a carta é pequena e o
-    # filete branco comia largura útil sem acrescentar nada
-    y = 108
-    alt_foto = 760
-    cartao = cartao_foto(caminho(c["foto"]), L, alt_foto, raio=0)
-    img.paste(cartao, (0, y), cartao)
-    y += alt_foto + 48
-    f, linhas = ajusta(d, c["texto"], UTIL, 42, 28, "Regular", 5)
+
+    y = alt_foto + 50
+    if c.get("rotulo"):
+        y += rotulo_topo(d, c["rotulo"], MARGEM, y) + 26
+    f, linhas = ajusta(d, c["texto"], UTIL, 38, 26, "Regular", 5)
     for ln in linhas:
-        d.text((MARGEM, y), ln, font=f, fill=(228, 234, 244))
-        y += round(f.size * 1.42)
+        d.text((MARGEM, y), ln, font=f, fill=CINZA)
+        y += round(f.size * 1.44)
     marca(img, d)
     return img
 
 
+def titulo_bloco(d, texto, y, maximo=68, minimo=42, linhas_max=3):
+    f, linhas = ajusta(d, texto, UTIL, maximo, minimo, "Bold", linhas_max)
+    for ln in linhas:
+        d.text((MARGEM, y), ln, font=f, fill=AZUL_ESC)
+        y += round(f.size * 1.16)
+    filete(d, MARGEM, y + 18)
+    return y + 56
+
+
 def carta_lista(c):
-    img = fundo_azul()
+    img = base()
     d = ImageDraw.Draw(img)
     chapeu(d)
-    y = 150
-    f, linhas = ajusta(d, c["titulo"], UTIL, 72, 46, "Bold", 2)
-    for ln in linhas:
-        d.text((MARGEM, y), ln, font=f, fill=BRANCO)
-        y += round(f.size * 1.16)
-    d.rounded_rectangle([MARGEM, y + 14, MARGEM + 110, y + 20], 3, fill=AMARELO)
-    y += 72
+    y = titulo_bloco(d, c["titulo"], 140)
 
-    # Os itens ocupam o espaço que sobra entre o título e a assinatura,
-    # em vez de ficarem amontoados no alto com um vazio embaixo.
     itens = c["itens"]
-    f_n = fonte(30, "Bold")
-    f_i = fonte(38, "SemiBold")
-    disponivel = (A - 170) - y
-    passo = max(76, min(150, round(disponivel / max(1, len(itens)))))
-    # com poucos itens a sobra é grande; centralizar tudo afastava demais
-    # a lista do título, então o deslocamento tem teto
-    y += max(0, min(90, round((disponivel - passo * len(itens)) / 2)))
+    f_n = fonte(24, "Bold")
+    f_i = fonte(34, "SemiBold")
+    disponivel = (A - 190) - y
+    passo = max(86, min(190, round(disponivel / (len(itens) + 0.6))))
+    y += max(0, min(220, round((disponivel - passo * len(itens)) / 2)))
 
     for i, item in enumerate(itens, 1):
-        d.rounded_rectangle([MARGEM, y, MARGEM + 54, y + 54], 10, fill=AMARELO)
-        n = str(i)
-        d.text((MARGEM + 27 - d.textlength(n, font=f_n) / 2, y + 9), n, font=f_n, fill=AZUL_ESC)
-        d.text((MARGEM + 78, y + 6), item, font=f_i, fill=BRANCO)
+        n = "%02d" % i
+        d.text((MARGEM, y + 6), n, font=f_n, fill=AZUL)
+        d.text((MARGEM + 72, y), item, font=f_i, fill=TINTA)
+        if i < len(itens):
+            d.rectangle([MARGEM, y + passo - 26, L - MARGEM, y + passo - 25], fill=LINHA)
         y += passo
     marca(img, d)
     return img
 
 
 def carta_destaque(c):
-    img = fundo_azul()
+    img = base()
     d = ImageDraw.Draw(img)
     chapeu(d)
-    f, linhas = ajusta(d, c["titulo"], UTIL, 86, 50, "Bold", 4)
-    alt = len(linhas) * round(f.size * 1.16)
 
+    f, linhas = ajusta(d, c["titulo"], UTIL, 78, 46, "Bold", 4)
+    alt = len(linhas) * round(f.size * 1.16)
     f_s, linhas_s = (None, [])
     if c.get("texto"):
-        f_s, linhas_s = ajusta(d, c["texto"], UTIL, 36, 26, "Regular", 6)
-    alt_s = len(linhas_s) * round(f_s.size * 1.45) if linhas_s else 0
+        f_s, linhas_s = ajusta(d, c["texto"], UTIL, 34, 24, "Regular", 7)
+    alt_s = len(linhas_s) * round(f_s.size * 1.48) if linhas_s else 0
 
-    y = (A - alt - alt_s - 70) / 2
+    y = (A - alt - alt_s - 90) / 2
     for ln in linhas:
-        d.text((MARGEM, y), ln, font=f, fill=BRANCO)
+        d.text((MARGEM, y), ln, font=f, fill=AZUL_ESC)
         y += round(f.size * 1.16)
     if linhas_s:
-        d.rounded_rectangle([MARGEM, y + 20, MARGEM + 110, y + 26], 3, fill=AMARELO)
-        y += 70
+        filete(d, MARGEM, y + 22)
+        y += 62
         for ln in linhas_s:
-            d.text((MARGEM, y), ln, font=f_s, fill=(214, 223, 238))
-            y += round(f_s.size * 1.45)
+            d.text((MARGEM, y), ln, font=f_s, fill=CINZA)
+            y += round(f_s.size * 1.48)
     marca(img, d)
     return img
-
-
-def carta_fecho(c):
-    img = veu(foto_cheia(caminho(c["foto"])), 900, 0.96, 0.38)
-    d = ImageDraw.Draw(img)
-    chapeu(d)
-    f, linhas = ajusta(d, c["titulo"], UTIL, 82, 48, "Bold", 3)
-    alt = len(linhas) * round(f.size * 1.16)
-    # `nota` identifica a imagem quando ela é um render, e não uma foto do
-    # que já existe. Sem isso o projeto passa por obra pronta.
-    f_n = fonte(24, "SemiBold") if c.get("nota") else None
-    y = A - 300 - alt - (f_n.size + 18 if f_n else 0)
-    if f_n:
-        d.text((MARGEM, y), c["nota"].upper(), font=f_n, fill=(198, 210, 230))
-        y += f_n.size + 18
-    for ln in linhas:
-        d.text((MARGEM, y), ln, font=f, fill=BRANCO)
-        y += round(f.size * 1.16)
-    if c.get("cta"):
-        f_c = fonte(34, "Bold")
-        txt = c["cta"]
-        larg = d.textlength(txt, font=f_c)
-        y += 26
-        d.rounded_rectangle([MARGEM, y, MARGEM + larg + 64, y + f_c.size + 38], 12, fill=AMARELO)
-        d.text((MARGEM + 32, y + 17), txt, font=f_c, fill=AZUL_ESC)
-    marca(img, d)
-    return img
-
-
-def carta_mapa(c):
-    """Mapa desenhado do quarteirão: ruas reais, sem captura do Google."""
-    img = fundo_azul()
-    d = ImageDraw.Draw(img)
-    chapeu(d)
-
-    y = 130
-    f, linhas = ajusta(d, c["titulo"], UTIL, 72, 46, "Bold", 2)
-    for ln in linhas:
-        d.text((MARGEM, y), ln, font=f, fill=BRANCO)
-        y += round(f.size * 1.16)
-    d.rounded_rectangle([MARGEM, y + 14, MARGEM + 110, y + 20], 3, fill=AMARELO)
-
-    # malha de ruas: verticais e horizontais em frações da área do mapa
-    topo, base = y + 86, A - 250
-    esq, dir_ = MARGEM, L - MARGEM
-    verticais = c.get("verticais", [])
-    horizontais = c.get("horizontais", [])
-    via = (255, 255, 255, 46)
-    f_rua = fonte(21, "SemiBold")
-
-    for v in verticais:
-        x = esq + (dir_ - esq) * v["em"]
-        d.line([(x, topo), (x, base)], fill=via, width=16)
-    for h in horizontais:
-        yy = topo + (base - topo) * h["em"]
-        d.line([(esq, yy), (dir_, yy)], fill=via, width=16)
-
-    def rotulo(texto, cx, cy, f, cor, centrado=True):
-        """Texto sobre uma tarja escura: sem ela o nome some na via branca."""
-        larg = d.textlength(texto, font=f)
-        x0 = cx - larg / 2 if centrado else cx
-        x0 = min(max(esq - 6, x0), dir_ - larg + 6)
-        pad_x, pad_y = 10, 6
-        d.rounded_rectangle(
-            [x0 - pad_x, cy - pad_y, x0 + larg + pad_x, cy + f.size + pad_y],
-            8, fill=AZUL_ESC + (225,))
-        d.text((x0, cy), texto, font=f, fill=cor)
-
-    for v in verticais:
-        x = esq + (dir_ - esq) * v["em"]
-        rotulo(v["nome"], x, topo - 40, f_rua, (198, 210, 230))
-    for h in horizontais:
-        yy = topo + (base - topo) * h["em"]
-        rotulo(h["nome"], esq + 14, yy - 44, f_rua, (198, 210, 230), centrado=False)
-
-    # marcos: o destaque em amarelo, os demais em branco
-    f_m = fonte(25, "Bold")
-    for m in c.get("marcos", []):
-        x = esq + (dir_ - esq) * m["x"]
-        yy = topo + (base - topo) * m["y"]
-        destaque = m.get("destaque")
-        r = 17 if destaque else 11
-        cor = AMARELO if destaque else (255, 255, 255, 235)
-        d.ellipse([x - r, yy - r, x + r, yy + r], fill=cor)
-        if destaque:
-            d.ellipse([x - r - 9, yy - r - 9, x + r + 9, yy + r + 9],
-                      outline=AMARELO + (120,), width=4)
-        f_r = f_m if destaque else fonte(22, "SemiBold")
-        rotulo(m["nome"], x, yy + r + 14, f_r,
-               AMARELO if destaque else (226, 233, 245))
-
-    if c.get("rodape"):
-        f_p = fonte(29, "SemiBold")
-        lp = quebra(d, c["rodape"], f_p, UTIL)
-        yy = A - 210
-        for ln in lp:
-            d.text((MARGEM, yy), ln, font=f_p, fill=(214, 223, 238))
-            yy += round(f_p.size * 1.38)
-
-    marca(img, d)
-    return img
-
-
-def painel(img, caixa, raio=14, cor=(255, 255, 255, 20)):
-    """Retângulo translúcido.
-
-    O ImageDraw ignora o alfa quando desenha direto numa imagem RGB: o
-    painel saía branco sólido e engolia o texto por cima. Por isso vai
-    numa camada RGBA e depois é composta.
-    """
-    camada = Image.new("RGBA", img.size, (0, 0, 0, 0))
-    ImageDraw.Draw(camada).rounded_rectangle(caixa, raio, fill=cor)
-    return Image.alpha_composite(img.convert("RGBA"), camada).convert("RGB")
 
 
 def carta_opcoes(c):
-    """Duas tipologias lado a lado, cada uma com o que tem dentro."""
-    img = fundo_azul()
+    img = base()
+    d = ImageDraw.Draw(img)
+    chapeu(d)
+    y = titulo_bloco(d, c["titulo"], 140, 66, 42, 2)
+
+    ops = c["opcoes"][:2]
+    alt = 192 + max(len(o["itens"]) for o in ops) * 42
+    larg = (UTIL - 34) // 2
+    f_area = fonte(58, "Bold")
+    f_qtd = fonte(22, "SemiBold")
+    f_it = fonte(25, "Regular")
+
+    for i, op in enumerate(ops):
+        x = MARGEM + i * (larg + 34)
+        d.rectangle([x, y, x + larg, y + alt], outline=LINHA, width=1)
+        d.rectangle([x, y, x + larg, y + 3], fill=AZUL)
+
+        yy = y + 38
+        d.text((x + 28, yy), op["area"], font=f_area, fill=AZUL)
+        yy += 72
+        escreve_espacado(d, (x + 30, yy), op["quantas"].upper(), f_qtd, CINZA, 3)
+        yy += 52
+        for it in op["itens"]:
+            d.rectangle([x + 30, yy + 13, x + 40, yy + 15], fill=AMARELO)
+            d.text((x + 54, yy), it, font=f_it, fill=TINTA)
+            yy += 42
+
+    y += alt + 46
+    if c.get("resumo"):
+        f_r = fonte(26, "SemiBold")
+        d.rectangle([MARGEM, y, L - MARGEM, y + 1], fill=LINHA)
+        yy = y + 24
+        for it in c["resumo"]:
+            d.text((MARGEM, yy), it, font=f_r, fill=CINZA)
+            yy += 42
+    marca(img, d)
+    return img
+
+
+def seta(d, de, para, cor, grossura=3):
+    """Linha com ponta, para apontar o prédio no mapa."""
+    import math
+    d.line([de, para], fill=cor, width=grossura)
+    ang = math.atan2(para[1] - de[1], para[0] - de[0])
+    tam, abertura = 20, 0.42
+    p1 = (para[0] - tam * math.cos(ang - abertura), para[1] - tam * math.sin(ang - abertura))
+    p2 = (para[0] - tam * math.cos(ang + abertura), para[1] - tam * math.sin(ang + abertura))
+    d.polygon([para, p1, p2], fill=cor)
+
+
+def carta_mapa(c):
+    """Quarteirão desenhado: ruas em cinza claro, prédios como retângulos."""
+    img = base()
+    d = ImageDraw.Draw(img)
+    chapeu(d)
+    y = titulo_bloco(d, c["titulo"], 140, 66, 42, 2)
+
+    topo, baixo = y + 30, A - 230
+    esq, dir_ = MARGEM, L - MARGEM
+    px = lambda v: esq + (dir_ - esq) * v            # noqa: E731
+    py = lambda v: topo + (baixo - topo) * v          # noqa: E731
+
+    f_rua = fonte(19, "SemiBold")
+    via = 22
+
+    for h in c.get("horizontais", []):
+        yy = py(h["em"])
+        d.rectangle([esq, yy - via / 2, dir_, yy + via / 2], fill=NEVE_2)
+    for v in c.get("verticais", []):
+        xx = px(v["em"])
+        d.rectangle([xx - via / 2, topo, xx + via / 2, baixo], fill=NEVE_2)
+
+    for h in c.get("horizontais", []):
+        yy = py(h["em"])
+        d.text((esq + 8, yy - via / 2 - 28), h["nome"], font=f_rua, fill=CINZA)
+    for v in c.get("verticais", []):
+        xx = px(v["em"])
+        txt = v["nome"]
+        d.text((xx - d.textlength(txt, font=f_rua) / 2, topo - 30), txt, font=f_rua, fill=CINZA)
+
+    # prédios: retângulo com o nome dentro
+    for p in c.get("predios", []):
+        x0, y0 = px(p["x"]), py(p["y"])
+        x1, y1 = px(p["x"] + p["l"]), py(p["y"] + p["a"])
+        destaque = p.get("destaque")
+        f_p = fonte(p.get("corpo", 22), "Bold" if destaque else "SemiBold")
+
+        if destaque:
+            d.rectangle([x0, y0, x1, y1], fill=AZUL)
+            cor_txt = BRANCO
+        else:
+            d.rectangle([x0, y0, x1, y1], fill=AZUL_NEVOA, outline=AZUL, width=2)
+            cor_txt = AZUL_ESC
+
+        linhas = quebra(d, p["nome"], f_p, (x1 - x0) - 20)
+        th = len(linhas) * round(f_p.size * 1.2)
+        ty = y0 + ((y1 - y0) - th) / 2
+        for ln in linhas:
+            d.text((x0 + ((x1 - x0) - d.textlength(ln, font=f_p)) / 2, ty), ln,
+                   font=f_p, fill=cor_txt)
+            ty += round(f_p.size * 1.2)
+
+    # seta apontando o destaque
+    for s in c.get("setas", []):
+        seta(d, (px(s["de"][0]), py(s["de"][1])), (px(s["para"][0]), py(s["para"][1])), AZUL)
+        if s.get("texto"):
+            f_s = fonte(26, "Bold")
+            tx, ty = px(s["de"][0]), py(s["de"][1])
+            larg = d.textlength(s["texto"], font=f_s)
+            d.text((min(max(esq, tx - larg / 2), dir_ - larg), ty - 40), s["texto"],
+                   font=f_s, fill=AZUL)
+
+    if c.get("rodape"):
+        f_p = fonte(27, "Regular")
+        yy = A - 196
+        for ln in quebra(d, c["rodape"], f_p, UTIL):
+            d.text((MARGEM, yy), ln, font=f_p, fill=CINZA)
+            yy += round(f_p.size * 1.42)
+    marca(img, d)
+    return img
+
+
+def carta_contato(c):
+    img = base()
     d = ImageDraw.Draw(img)
     chapeu(d)
 
-    y = 130
-    f, linhas = ajusta(d, c["titulo"], UTIL, 72, 44, "Bold", 2)
+    y = 150
+    f, linhas = ajusta(d, c.get("titulo", "Entre em contato"), UTIL, 66, 42, "Bold", 2)
     for ln in linhas:
-        d.text((MARGEM, y), ln, font=f, fill=BRANCO)
+        d.text((MARGEM, y), ln, font=f, fill=AZUL_ESC)
         y += round(f.size * 1.16)
-    d.rounded_rectangle([MARGEM, y + 14, MARGEM + 110, y + 20], 3, fill=AMARELO)
-    y += 74
+    filete(d, MARGEM, y + 18)
+    y += 70
 
-    ops = c["opcoes"]
-    alt = 470
-    larg = (UTIL - 28) // 2
-    f_area = fonte(62, "Bold")
-    f_qtd = fonte(24, "SemiBold")
-    f_it = fonte(26, "Regular")
+    if c.get("texto"):
+        f_t = fonte(29, "Regular")
+        for ln in quebra(d, c["texto"], f_t, UTIL):
+            d.text((MARGEM, y), ln, font=f_t, fill=CINZA)
+            y += round(f_t.size * 1.44)
+        y += 26
 
-    for i, op in enumerate(ops[:2]):
-        x = MARGEM + i * (larg + 28)
-        img = painel(img, [x, y, x + larg, y + alt])
-    d = ImageDraw.Draw(img)
-
-    for i, op in enumerate(ops[:2]):
-        x = MARGEM + i * (larg + 28)
-        d.rounded_rectangle([x, y, x + larg, y + 7], 4, fill=AMARELO)
-
-        yy = y + 40
-        d.text((x + 26, yy), op["area"], font=f_area, fill=AMARELO)
-        yy += 76
-        d.text((x + 26, yy), op["quantas"], font=f_qtd, fill=(198, 211, 232))
-        yy += 48
-        for it in op["itens"]:
-            d.ellipse([x + 28, yy + 11, x + 36, yy + 19], fill=(255, 255, 255, 170))
-            d.text((x + 50, yy), it, font=f_it, fill=BRANCO)
-            yy += 42
-
-    y += alt + 44
-    if c.get("resumo"):
-        f_r = fonte(27, "SemiBold")
-        passo = 46
-        img = painel(img, [MARGEM, y, L - MARGEM, y + 24 + passo * len(c["resumo"])],
-                     cor=(255, 255, 255, 15))
-        d = ImageDraw.Draw(img)
-        yy = y + 18
-        for it in c["resumo"]:
-            d.rounded_rectangle([MARGEM + 26, yy + 13, MARGEM + 40, yy + 21], 4, fill=AMARELO)
-            d.text((MARGEM + 56, yy), it, font=f_r, fill=(228, 234, 246))
-            yy += passo
-
+    f_r = fonte(19, "SemiBold")
+    f_v = fonte(31, "SemiBold")
+    for item in c.get("itens", []):
+        d.rectangle([MARGEM, y, L - MARGEM, y + 1], fill=LINHA)
+        y += 24
+        escreve_espacado(d, (MARGEM, y), item["rotulo"].upper(), f_r, AZUL, 3)
+        y += 32
+        for ln in quebra(d, item["valor"], f_v, UTIL):
+            d.text((MARGEM, y), ln, font=f_v, fill=TINTA)
+            y += round(f_v.size * 1.3)
+        y += 22
+    d.rectangle([MARGEM, y, L - MARGEM, y + 1], fill=LINHA)
     marca(img, d)
     return img
 
 
 TIPOS = {"capa": carta_capa, "foto": carta_foto, "lista": carta_lista,
-         "destaque": carta_destaque, "fecho": carta_fecho,
-         "mapa": carta_mapa, "opcoes": carta_opcoes}
-
-
-def caminho(p):
-    return p if os.path.isabs(p) else os.path.join(RAIZ, p)
+         "destaque": carta_destaque, "opcoes": carta_opcoes,
+         "mapa": carta_mapa, "contato": carta_contato}
 
 
 def principal():
     if len(sys.argv) < 2:
         print("uso: python carrossel.py <roteiro.json>")
         return False
-    arq = caminho(sys.argv[1])
-    roteiro = json.load(open(arq, encoding="utf-8"))
-
-    nome = roteiro.get("nome", "carrossel")
-    pasta = os.path.join(SAIDA, nome)
+    roteiro = json.load(open(caminho(sys.argv[1]), encoding="utf-8"))
+    pasta = os.path.join(SAIDA, roteiro.get("nome", "carrossel"))
     os.makedirs(pasta, exist_ok=True)
 
     for i, c in enumerate(roteiro["cartas"], 1):
@@ -404,11 +372,10 @@ def principal():
         img = TIPOS[tipo](c)
         dest = os.path.join(pasta, f"{i:02d}-{tipo}.png")
         img.save(dest, "PNG", optimize=True)
-        print(f"   {i:02d}  {tipo:9} {os.path.getsize(dest)//1024:5} KB   {dest}")
+        print(f"   {i:02d}  {tipo:9} {os.path.getsize(dest)//1024:5} KB")
     print(f"\n   {len(roteiro['cartas'])} cartas em {pasta}")
     return True
 
 
 if __name__ == "__main__":
     sys.exit(0 if principal() else 1)
-

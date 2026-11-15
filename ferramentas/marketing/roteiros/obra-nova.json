@@ -1,6 +1,6 @@
 {
   "nome": "trezzano",
-  "observacao": "Segundo post do perfil. Numeros e tipologias lidos do projeto arquitetonico. Mapa desenhado a partir da malha real de ruas, sem captura do Google. Carta 3 ainda precisa das fotos reais da demolicao, da cortina e da terraplenagem. Nada sobre prazo de entrega.",
+  "observacao": "Segundo post do perfil, na identidade do site (Raleway, azul #00378A, fundo claro, canto reto). Numeros e tipologias lidos do projeto arquitetonico. Mapa desenhado a partir da malha real de ruas: Ferretto na Riachuelo 907, Trentino/Trieste/Trento na Padre Teixeira, Trezzano na esquina da Riachuelo com a Mal. Deodoro. Carta 3 ainda precisa das fotos reais da demolicao, da cortina e da terraplenagem. Nada sobre prazo de entrega.",
   "cartas": [
     {
       "tipo": "capa",
@@ -12,18 +12,71 @@
       "tipo": "mapa",
       "titulo": "Onde fica",
       "verticais": [
-        { "nome": "Visc. de Inhaúma", "em": 0.1 },
-        { "nome": "Riachuelo", "em": 0.5 },
-        { "nome": "Aquidabã", "em": 0.9 }
+        {
+          "nome": "R. Riachuelo",
+          "em": 0.46
+        }
       ],
       "horizontais": [
-        { "nome": "R. Padre Teixeira", "em": 0.12 },
-        { "nome": "R. Mal. Deodoro", "em": 0.62 }
+        {
+          "nome": "R. Padre Teixeira",
+          "em": 0.22
+        },
+        {
+          "nome": "R. Mal. Deodoro",
+          "em": 0.88
+        }
       ],
-      "marcos": [
-        { "nome": "Trezzano", "x": 0.5, "y": 0.62, "destaque": true },
-        { "nome": "Ferretto", "x": 0.5, "y": 0.34 },
-        { "nome": "Trentino · Trieste · Trento", "x": 0.5, "y": 0.12 }
+      "predios": [
+        {
+          "nome": "Trentino",
+          "x": 0.05,
+          "y": 0.03,
+          "l": 0.19,
+          "a": 0.11
+        },
+        {
+          "nome": "Trento",
+          "x": 0.55,
+          "y": 0.03,
+          "l": 0.19,
+          "a": 0.11
+        },
+        {
+          "nome": "Trieste",
+          "x": 0.05,
+          "y": 0.28,
+          "l": 0.19,
+          "a": 0.11
+        },
+        {
+          "nome": "Ferretto",
+          "x": 0.27,
+          "y": 0.28,
+          "l": 0.17,
+          "a": 0.13
+        },
+        {
+          "nome": "",
+          "x": 0.27,
+          "y": 0.63,
+          "l": 0.17,
+          "a": 0.19,
+          "destaque": true
+        }
+      ],
+      "setas": [
+        {
+          "texto": "Trezzano",
+          "de": [
+            0.09,
+            0.8
+          ],
+          "para": [
+            0.265,
+            0.76
+          ]
+        }
       ],
       "rodape": "No Centro, na esquina da Riachuelo com a Marechal Deodoro. Será o quinto prédio da Marins em duas quadras."
     },
@@ -43,17 +96,30 @@
     },
     {
       "tipo": "opcoes",
-      "titulo": "Duas plantas",
+      "titulo": "Dois tipos de apartamento",
       "opcoes": [
         {
           "area": "64 m²",
           "quantas": "6 unidades",
-          "itens": ["2 dormitórios", "2 banheiros", "Sala e jantar", "Cozinha com serviço", "Varanda"]
+          "itens": [
+            "2 dormitórios",
+            "2 banheiros",
+            "Sala e jantar",
+            "Cozinha com serviço",
+            "Varanda"
+          ]
         },
         {
           "area": "45 m²",
           "quantas": "18 unidades",
-          "itens": ["1 dormitório", "1 banheiro", "Sala e jantar", "Cozinha", "Área de serviço", "Varanda"]
+          "itens": [
+            "1 dormitório",
+            "1 banheiro",
+            "Sala e jantar",
+            "Cozinha",
+            "Área de serviço",
+            "Varanda"
+          ]
         }
       ],
       "resumo": [
@@ -63,10 +129,34 @@
       ]
     },
     {
-      "tipo": "fecho",
-      "foto": "ferramentas/marketing/fotos-obra/obra-2026-11-15-2.jpg",
-      "titulo": "Estamos apenas começando.",
-      "cta": "Siga para acompanhar"
+      "tipo": "capa",
+      "foto": "ferramentas/marketing/fotos-obra/obra-2026-11-15-1.jpg",
+      "altura_foto": 840,
+      "titulo": "Edifício Trezzano",
+      "nota": "Acompanhe a obra por aqui."
+    },
+    {
+      "tipo": "contato",
+      "titulo": "Entre em contato com a Marins",
+      "texto": "Para falar de compra, locação ou da obra do Trezzano.",
+      "itens": [
+        {
+          "rotulo": "Escritório",
+          "valor": "Rua 28 de Setembro, 2882 — São Carlos, SP"
+        },
+        {
+          "rotulo": "WhatsApp de vendas",
+          "valor": "(16) 99766-7976"
+        },
+        {
+          "rotulo": "Site",
+          "valor": "marinsengenharia.com.br"
+        },
+        {
+          "rotulo": "Instagram",
+          "valor": "@marinsengenharia"
+        }
+      ]
     }
   ]
 }

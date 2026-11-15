@@ -34,17 +34,28 @@ from PIL import Image, ImageDraw, ImageFont
 
 RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 AQUI = os.path.dirname(os.path.abspath(__file__))
-FONTE = os.path.join(AQUI, "fontes", "Montserrat-var.ttf")
+FONTE = os.path.join(AQUI, "fontes", "Raleway-var.ttf")
 LOGO = os.path.join(RAIZ, "assets", "img", "logo-marins.png")
 SAIDA = os.path.join(AQUI, "saida")
 
 L, A = 1080, 1920
 
-# medidas tiradas dos slides do carrossel
-AZUL_ESC = (0x0B, 0x1C, 0x3A)
-AZUL_MED = (0x3E, 0x53, 0x7E)
-AMARELO = (0xF6, 0xC4, 0x01)
+# A paleta é a do site (assets/css/style.css), não a do carrossel antigo:
+# fundo claro, azul escuro no texto, traço fino e canto reto. O amarelo
+# fica reservado a filete de destaque, nunca a bloco chapado.
+AZUL = (0x00, 0x37, 0x8A)
+AZUL_ESC = (0x00, 0x22, 0x55)
+AZUL_NEVOA = (0xE7, 0xED, 0xF8)
+AMARELO = (0xFF, 0xCC, 0x02)
+NEVE = (0xF3, 0xF5, 0xFA)
+NEVE_2 = (0xE6, 0xEB, 0xF4)
+TINTA = (0x0C, 0x16, 0x26)
+CINZA = (0x5A, 0x64, 0x78)
+LINHA = (0xDC, 0xE1, 0xE9)
 BRANCO = (255, 255, 255)
+
+# nome antigo ainda usado pelo carrossel enquanto migra
+AZUL_MED = AZUL
 
 # o Instagram cobre o topo e o rodapé com a própria interface
 TOPO_SEGURO = 250
@@ -101,14 +112,8 @@ def ajusta(d, texto, limite_px, maximo, minimo, peso="Bold", max_linhas=3):
 
 
 def fundo():
-    """Degradê vertical igual ao dos slides: azul médio em cima, escuro embaixo."""
-    img = Image.new("RGB", (L, A), AZUL_ESC)
-    d = ImageDraw.Draw(img)
-    for y in range(A):
-        t = min(1.0, (y / (A * 0.62)) ** 0.9)
-        cor = tuple(round(AZUL_MED[i] + (AZUL_ESC[i] - AZUL_MED[i]) * t) for i in range(3))
-        d.line([(0, y), (L, y)], fill=cor)
-    return img
+    """Fundo claro liso, como o site. Sem degradê e sem textura."""
+    return Image.new("RGB", (L, A), BRANCO)
 
 
 def cartao_foto(caminho, caixa_l, caixa_a, raio=24, borda=0):
@@ -148,7 +153,7 @@ def chapeu(img, d):
     txt = "MARINS ENGENHARIA  ·  SÃO CARLOS"
     esp = 5
     larg = largura(d, txt, f, esp)
-    escreve_espacado(d, ((L - larg) / 2, TOPO_SEGURO - 90), txt, f, (255, 255, 255, 230), esp)
+    escreve_espacado(d, ((L - larg) / 2, TOPO_SEGURO - 90), txt, f, AZUL, esp)
 
 
 def rodape(img, d):
@@ -172,17 +177,20 @@ def rodape(img, d):
     if logo:
         img.paste(logo, (round(x), y), logo)
         x += logo.width + 18
-    d.text((x, y + 4), nome, font=f1, fill=BRANCO)
-    escreve_espacado(d, (x + 2, y + 48), sub, f2, (255, 255, 255, 220), esp)
+    d.text((x, y + 4), nome, font=f1, fill=AZUL_ESC)
+    escreve_espacado(d, (x + 2, y + 48), sub, f2, CINZA, esp)
 
 
-def selo(d, texto, x, y, f, cor_fundo=AMARELO, cor_texto=AZUL_ESC, pad=(26, 14)):
-    larg = d.textlength(texto, font=f)
-    alt = f.size
-    caixa = [x, y, x + larg + pad[0] * 2, y + alt + pad[1] * 2 + 6]
-    d.rounded_rectangle(caixa, 10, fill=cor_fundo)
-    d.text((x + pad[0], y + pad[1]), texto, font=f, fill=cor_texto)
-    return caixa[3] - caixa[1]
+def selo(d, texto, x, y, f, cor_texto=None, pad=(0, 0)):
+    """Rótulo em caixa alta espaçada, no lugar do bloco amarelo.
+
+    O site não usa etiqueta chapada: usa texto curto em azul com um
+    filete fino embaixo.
+    """
+    escreve_espacado(d, (x, y), texto, f, cor_texto or AZUL, 4)
+    yy = y + f.size + 14
+    d.rectangle([x, yy, x + 72, yy + 2], fill=AMARELO)
+    return (yy + 2) - y
 
 
 def monta(modelo, foto, titulo, texto, extra):
@@ -202,13 +210,11 @@ def monta(modelo, foto, titulo, texto, extra):
     # título
     f_tit, linhas = ajusta(d, titulo, util, 86, 48, "Bold", 3)
     for ln in linhas:
-        d.text((margem, y), ln, font=f_tit, fill=BRANCO)
+        d.text((margem, y), ln, font=f_tit, fill=AZUL_ESC)
         y += round(f_tit.size * 1.16)
     y += 10
 
-    # filete amarelo
-    d.rounded_rectangle([margem, y, margem + 120, y + 6], 3, fill=AMARELO)
-    y += 46
+    y += 30
 
     # Tudo abaixo da foto é medido ANTES, para a foto receber só o que sobra.
     # Sem isso a última linha do texto e a data se sobrepõem.
@@ -231,7 +237,7 @@ def monta(modelo, foto, titulo, texto, extra):
         print("   aviso: foto nao encontrada, story sai sem imagem")
 
     for ln in linhas_txt:
-        d.text((margem, y), ln, font=f_txt, fill=(226, 232, 242))
+        d.text((margem, y), ln, font=f_txt, fill=CINZA)
         y += passo_txt
     if linhas_txt:
         y += 30
@@ -239,9 +245,15 @@ def monta(modelo, foto, titulo, texto, extra):
     # linha final: data da obra, ou a chamada do blog
     if extra:
         if modelo == "obra":
-            d.text((margem, y), extra, font=f_ex, fill=AMARELO)
+            d.text((margem, y), extra, font=f_ex, fill=CINZA)
         else:
-            selo(d, extra, margem, y, f_ex, AMARELO, AZUL_ESC)
+            d.text((margem, y), extra, font=f_ex, fill=AZUL)
+            # a Raleway nao traz o glifo da seta: saia um quadradinho.
+            # Por isso a seta e desenhada a mao.
+            sx = margem + d.textlength(extra, font=f_ex) + 18
+            sy = y + f_ex.size * 0.62
+            d.line([sx, sy, sx + 26, sy], fill=AZUL, width=3)
+            d.polygon([(sx + 32, sy), (sx + 20, sy - 7), (sx + 20, sy + 7)], fill=AZUL)
 
     rodape(img, d)
     return img
