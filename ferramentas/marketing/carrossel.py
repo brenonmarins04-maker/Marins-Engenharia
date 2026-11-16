@@ -28,8 +28,8 @@ from PIL import Image, ImageDraw
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from story import (  # noqa: E402
     AMARELO, AZUL, AZUL_ESC, AZUL_NEVOA, BRANCO, CINZA, LINHA, LOGO, NEVE,
-    NEVE_2, TINTA, ajusta, cartao_foto, escreve_espacado, fonte, largura,
-    quebra,
+    NEVE_2, TINTA, ajusta, ajusta_marcado, cartao_foto, centraliza,
+    escreve_espacado, escreve_marcado, fonte, largura, quebra,
 )
 
 RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -84,21 +84,23 @@ def marca(img, d, y=None):
 def rotulo_topo(d, texto, x, y):
     """Rótulo curto em caixa alta, azul, com filete embaixo."""
     f = fonte(22, "SemiBold")
-    escreve_espacado(d, (x, y), texto, f, AZUL, 4)
-    filete(d, x, y + f.size + 12)
+    escreve_espacado(d, (x - largura(d, texto, f, 4) / 2, y), texto, f, AZUL, 4)
+    filete(d, x - 36, y + f.size + 12)
     return f.size + 14
 
 
 # ---------- as cartas ----------
 
-def marca_canto(img, d, x, y, altura=44):
-    """Assinatura alinhada à esquerda, para ir dentro do cartão de texto."""
+def marca_centro(img, d, centro, y, altura=44):
+    """Assinatura centralizada, para ir dentro do cartão de texto."""
     try:
         logo = Image.open(LOGO).convert("RGBA")
         logo = logo.resize((round(logo.width * altura / logo.height), altura), Image.LANCZOS)
     except Exception:
         logo = None
     f1, f2 = fonte(22, "Bold"), fonte(12, "SemiBold")
+    larg_txt = max(d.textlength("Marins", font=f1), largura(d, "ENGENHARIA", f2, 3))
+    x = centro - ((logo.width + 12 if logo else 0) + larg_txt) / 2
     if logo:
         img.paste(logo, (round(x), round(y)), logo)
         x += logo.width + 12
@@ -107,10 +109,10 @@ def marca_canto(img, d, x, y, altura=44):
 
 
 # O cartão de texto não divide a carta em duas faixas: ele flutua sobre a
-# foto e é cortado pela borda esquerda do post, como se continuasse fora
-# do quadro. Por isso SANGRA é negativo.
-SANGRA = -64
-CARTAO_DIR = 868
+# foto e é cortado pelas duas bordas laterais, como se continuasse fora
+# do quadro. Por isso é mais largo que a peça.
+SANGRA = -70
+CARTAO_DIR = L + 70
 CARTAO_PAD = 56
 
 
@@ -121,9 +123,10 @@ def foto_cheia(img, caminho_foto):
 
 def cartao_texto(img, d, titulo, nota, ancora=0.62, tam=(70, 42), linhas_max=3):
     """Desenha o cartão branco por cima da foto e devolve a caixa usada."""
-    larg_texto = CARTAO_DIR - MARGEM - CARTAO_PAD
+    centro = L / 2
+    larg_texto = 820
 
-    f_t, linhas = ajusta(d, titulo, larg_texto, tam[0], tam[1], "Bold", linhas_max)
+    f_t, linhas = ajusta_marcado(d, titulo, larg_texto, tam[0], tam[1], "Bold", linhas_max)
     passo_t = round(f_t.size * 1.16)
     f_n = fonte(26, "Regular")
     linhas_n = quebra(d, nota, f_n, larg_texto) if nota else []
@@ -142,19 +145,14 @@ def cartao_texto(img, d, titulo, nota, ancora=0.62, tam=(70, 42), linhas_max=3):
     d.rectangle([SANGRA, topo, CARTAO_DIR, topo + alt], fill=BRANCO)
 
     y = topo + CARTAO_PAD
-    filete(d, MARGEM, y)
+    filete(d, centro - 36, y)
     y += 32
-    for ln in linhas:
-        d.text((MARGEM, y), ln, font=f_t, fill=AZUL_ESC)
-        y += passo_t
+    y = escreve_marcado(d, linhas, f_t, centro, y, passo_t)
     if linhas_n:
-        y += 18
-        for ln in linhas_n:
-            d.text((MARGEM, y), ln, font=f_n, fill=CINZA)
-            y += passo_n
+        y = centraliza(d, nota, f_n, larg_texto, centro, y + 18, passo_n, CINZA)
     y += 34
-    d.rectangle([MARGEM, y, CARTAO_DIR - CARTAO_PAD, y + 1], fill=LINHA)
-    marca_canto(img, d, MARGEM, y + 24)
+    d.rectangle([centro - larg_texto / 2, y, centro + larg_texto / 2, y + 1], fill=LINHA)
+    marca_centro(img, d, centro, y + 24)
     return topo, topo + alt
 
 
@@ -177,11 +175,9 @@ def carta_foto(c):
 
 
 def titulo_bloco(d, texto, y, maximo=68, minimo=42, linhas_max=3):
-    f, linhas = ajusta(d, texto, UTIL, maximo, minimo, "Bold", linhas_max)
-    for ln in linhas:
-        d.text((MARGEM, y), ln, font=f, fill=AZUL_ESC)
-        y += round(f.size * 1.16)
-    filete(d, MARGEM, y + 18)
+    f, linhas = ajusta_marcado(d, texto, UTIL, maximo, minimo, "Bold", linhas_max)
+    y = escreve_marcado(d, linhas, f, L / 2, y, round(f.size * 1.16))
+    filete(d, L / 2 - 36, y + 18)
     return y + 56
 
 
@@ -214,7 +210,7 @@ def carta_destaque(c):
     d = ImageDraw.Draw(img)
     chapeu(d)
 
-    f, linhas = ajusta(d, c["titulo"], UTIL, 78, 46, "Bold", 4)
+    f, linhas = ajusta_marcado(d, c["titulo"], UTIL, 78, 46, "Bold", 4)
     alt = len(linhas) * round(f.size * 1.16)
     f_s, linhas_s = (None, [])
     if c.get("texto"):
@@ -222,15 +218,11 @@ def carta_destaque(c):
     alt_s = len(linhas_s) * round(f_s.size * 1.48) if linhas_s else 0
 
     y = (A - alt - alt_s - 90) / 2
-    for ln in linhas:
-        d.text((MARGEM, y), ln, font=f, fill=AZUL_ESC)
-        y += round(f.size * 1.16)
+    y = escreve_marcado(d, linhas, f, L / 2, y, round(f.size * 1.16))
     if linhas_s:
-        filete(d, MARGEM, y + 22)
-        y += 62
-        for ln in linhas_s:
-            d.text((MARGEM, y), ln, font=f_s, fill=CINZA)
-            y += round(f_s.size * 1.48)
+        filete(d, L / 2 - 36, y + 22)
+        y = centraliza(d, c["texto"], f_s, UTIL, L / 2, y + 62,
+                       round(f_s.size * 1.48), CINZA)
     marca(img, d)
     return img
 
@@ -363,19 +355,11 @@ def carta_contato(c):
     d = ImageDraw.Draw(img)
     chapeu(d)
 
-    y = 150
-    f, linhas = ajusta(d, c.get("titulo", "Entre em contato"), UTIL, 66, 42, "Bold", 2)
-    for ln in linhas:
-        d.text((MARGEM, y), ln, font=f, fill=AZUL_ESC)
-        y += round(f.size * 1.16)
-    filete(d, MARGEM, y + 18)
-    y += 70
+    y = titulo_bloco(d, c.get("titulo", "Entre em contato"), 150, 66, 42, 2) + 14
 
     if c.get("texto"):
         f_t = fonte(29, "Regular")
-        for ln in quebra(d, c["texto"], f_t, UTIL):
-            d.text((MARGEM, y), ln, font=f_t, fill=CINZA)
-            y += round(f_t.size * 1.44)
+        y = centraliza(d, c["texto"], f_t, UTIL, L / 2, y, round(f_t.size * 1.44), CINZA)
         y += 26
 
     f_r = fonte(19, "SemiBold")
@@ -383,11 +367,10 @@ def carta_contato(c):
     for item in c.get("itens", []):
         d.rectangle([MARGEM, y, L - MARGEM, y + 1], fill=LINHA)
         y += 24
-        escreve_espacado(d, (MARGEM, y), item["rotulo"].upper(), f_r, AZUL, 3)
+        rot = item["rotulo"].upper()
+        escreve_espacado(d, (L / 2 - largura(d, rot, f_r, 3) / 2, y), rot, f_r, AZUL, 3)
         y += 32
-        for ln in quebra(d, item["valor"], f_v, UTIL):
-            d.text((MARGEM, y), ln, font=f_v, fill=TINTA)
-            y += round(f_v.size * 1.3)
+        y = centraliza(d, item["valor"], f_v, UTIL, L / 2, y, round(f_v.size * 1.3), TINTA)
         y += 22
     d.rectangle([MARGEM, y, L - MARGEM, y + 1], fill=LINHA)
     marca(img, d)

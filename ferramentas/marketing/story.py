@@ -111,6 +111,74 @@ def ajusta(d, texto, limite_px, maximo, minimo, peso="Bold", max_linhas=3):
     return f, quebra(d, texto, f, limite_px)
 
 
+# ---------------------------------------------------------------
+# Títulos em duas cores
+#
+# O padrão do feed é o título centralizado com uma parte em cor de
+# destaque: "Fundada em *2001*", "Luis Fernando *Marins*". No roteiro a
+# parte destacada vai entre asteriscos; aqui ela sai no azul do site.
+# ---------------------------------------------------------------
+
+def tokeniza(texto):
+    saida = []
+    for i, parte in enumerate(texto.split("*")):
+        for palavra in parte.split():
+            saida.append((palavra, i % 2 == 1))
+    return saida
+
+
+def quebra_marcada(d, tokens, f, limite):
+    linhas, atual = [], []
+    for tok in tokens:
+        teste = atual + [tok]
+        if d.textlength(" ".join(t[0] for t in teste), font=f) <= limite or not atual:
+            atual = teste
+        else:
+            linhas.append(atual)
+            atual = [tok]
+    if atual:
+        linhas.append(atual)
+    return linhas
+
+
+def ajusta_marcado(d, texto, limite, maximo, minimo, peso="Bold", max_linhas=3):
+    tokens = tokeniza(texto)
+    for tam in range(maximo, minimo - 1, -2):
+        f = fonte(tam, peso)
+        linhas = quebra_marcada(d, tokens, f, limite)
+        if len(linhas) <= max_linhas:
+            return f, linhas
+    f = fonte(minimo, peso)
+    return f, quebra_marcada(d, tokens, f, limite)
+
+
+def escreve_marcado(d, linhas, f, centro, y, passo, cor=None, destaque=None):
+    espaco = d.textlength(" ", font=f)
+    for ln in linhas:
+        larg = sum(d.textlength(t[0], font=f) for t in ln) + espaco * (len(ln) - 1)
+        x = centro - larg / 2
+        for t in ln:
+            d.text((x, y), t[0], font=f, fill=(destaque or AZUL) if t[1] else (cor or AZUL_ESC))
+            x += d.textlength(t[0], font=f) + espaco
+        y += passo
+    return y
+
+
+def centraliza(d, texto, f, limite, centro, y, passo, cor):
+    for ln in quebra(d, texto, f, limite):
+        d.text((centro - d.textlength(ln, font=f) / 2, y), ln, font=f, fill=cor)
+        y += passo
+    return y
+
+
+def selo_centrado(d, texto, centro, y, f, cor=None):
+    """Rótulo em caixa alta espaçada, centralizado, com filete embaixo."""
+    escreve_espacado(d, (centro - largura(d, texto, f, 4) / 2, y), texto, f, cor or AZUL, 4)
+    yy = y + f.size + 14
+    d.rectangle([centro - 36, yy, centro + 36, yy + 2], fill=AMARELO)
+    return (yy + 2) - y
+
+
 def fundo():
     """Fundo claro liso, como o site. Sem degradê e sem textura."""
     return Image.new("RGB", (L, A), BRANCO)
@@ -194,22 +262,26 @@ def selo(d, texto, x, y, f, cor_texto=None, pad=(0, 0)):
 
 
 # O cartão de texto não divide o story em foto-em-cima/texto-embaixo:
-# ele flutua sobre a foto e é cortado pela borda esquerda, como se
-# continuasse fora do quadro. Daí SANGRA ser negativo.
+# ele flutua sobre a foto e é cortado pelas duas bordas laterais,
+# como se continuasse fora do quadro. Por isso ele é mais largo que
+# a peça, e o texto centraliza no eixo do post, junto com o chapéu e
+# a assinatura.
 SANGRA = -70
-CARTAO_DIR = 900
+CARTAO_DIR = L + 70
 CARTAO_PAD = 60
 MARGEM = 80
 
 
-def marca_canto(img, d, x, y, altura=48):
-    """Assinatura à esquerda, para ir dentro do cartão."""
+def marca_centro(img, d, centro, y, altura=48):
+    """Assinatura centralizada, para ir dentro do cartão."""
     try:
         logo = Image.open(LOGO).convert("RGBA")
         logo = logo.resize((round(logo.width * altura / logo.height), altura), Image.LANCZOS)
     except Exception:
         logo = None
     f1, f2 = fonte(24, "Bold"), fonte(13, "SemiBold")
+    larg_txt = max(d.textlength("Marins", font=f1), largura(d, "ENGENHARIA", f2, 3))
+    x = centro - ((logo.width + 13 if logo else 0) + larg_txt) / 2
     if logo:
         img.paste(logo, (round(x), round(y)), logo)
         x += logo.width + 13
@@ -226,11 +298,13 @@ def monta(modelo, foto, titulo, texto, extra):
         print("   aviso: foto nao encontrada, story sai sem imagem")
     d = ImageDraw.Draw(img)
 
-    larg = CARTAO_DIR - MARGEM - CARTAO_PAD
+    centro = L / 2
+    larg = 820
+
     etiqueta = "ACOMPANHE A OBRA" if modelo == "obra" else "NOVO NO BLOG"
     f_et = fonte(26, "Bold")
 
-    f_tit, linhas = ajusta(d, titulo, larg, 76, 46, "Bold", 3)
+    f_tit, linhas = ajusta_marcado(d, titulo, larg, 76, 46, "Bold", 3)
     passo_tit = round(f_tit.size * 1.16)
     f_txt = fonte(32, "Regular")
     linhas_txt = quebra(d, texto, f_txt, larg) if texto else []
@@ -238,45 +312,40 @@ def monta(modelo, foto, titulo, texto, extra):
     f_ex = fonte(28, "SemiBold")
 
     alt = (CARTAO_PAD
-           + f_et.size + 16 + 2 + 34           # etiqueta e filete
+           + f_et.size + 16 + 2 + 34
            + len(linhas) * passo_tit
            + (22 + len(linhas_txt) * passo_txt if linhas_txt else 0)
            + (30 + f_ex.size + 14 if extra else 0)
-           + 32 + 1 + 26 + 50                  # fio e assinatura
+           + 32 + 1 + 26 + 50
            + CARTAO_PAD)
 
-    topo = round(A * 0.60 - alt / 2)
-    topo = max(TOPO_SEGURO, min(BASE_SEGURA - alt, topo))
+    topo = max(TOPO_SEGURO, min(BASE_SEGURA - alt, round(A * 0.60 - alt / 2)))
     d.rectangle([SANGRA, topo, CARTAO_DIR, topo + alt], fill=BRANCO)
 
     y = topo + CARTAO_PAD
-    y += selo(d, etiqueta, MARGEM, y, f_et) + 34
-
-    for ln in linhas:
-        d.text((MARGEM, y), ln, font=f_tit, fill=AZUL_ESC)
-        y += passo_tit
+    y += selo_centrado(d, etiqueta, centro, y, f_et) + 34
+    y = escreve_marcado(d, linhas, f_tit, centro, y, passo_tit)
     if linhas_txt:
-        y += 22
-        for ln in linhas_txt:
-            d.text((MARGEM, y), ln, font=f_txt, fill=CINZA)
-            y += passo_txt
+        y = centraliza(d, texto, f_txt, larg, centro, y + 22, passo_txt, CINZA)
 
     if extra:
         y += 30
         if modelo == "obra":
-            d.text((MARGEM, y), extra, font=f_ex, fill=CINZA)
+            d.text((centro - d.textlength(extra, font=f_ex) / 2, y),
+                   extra, font=f_ex, fill=CINZA)
         else:
-            d.text((MARGEM, y), extra, font=f_ex, fill=AZUL)
-            # a Raleway nao traz o glifo U+2192: saia um quadradinho.
-            sx = MARGEM + d.textlength(extra, font=f_ex) + 18
-            sy = y + f_ex.size * 0.62
+            # a Raleway nao traz o glifo U+2192: a seta e desenhada
+            bloco = d.textlength(extra, font=f_ex) + 50
+            x = centro - bloco / 2
+            d.text((x, y), extra, font=f_ex, fill=AZUL)
+            sx, sy = x + d.textlength(extra, font=f_ex) + 18, y + f_ex.size * 0.62
             d.line([sx, sy, sx + 26, sy], fill=AZUL, width=3)
             d.polygon([(sx + 32, sy), (sx + 20, sy - 7), (sx + 20, sy + 7)], fill=AZUL)
         y += f_ex.size + 14
 
     y += 32
-    d.rectangle([MARGEM, y, CARTAO_DIR - CARTAO_PAD, y + 1], fill=LINHA)
-    marca_canto(img, d, MARGEM, y + 26)
+    d.rectangle([centro - larg / 2, y, centro + larg / 2, y + 1], fill=LINHA)
+    marca_centro(img, d, centro, y + 26)
     return img
 
 

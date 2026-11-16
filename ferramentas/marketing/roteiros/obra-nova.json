@@ -5,12 +5,12 @@
     {
       "tipo": "capa",
       "foto": "ferramentas/marketing/fotos-obra/trezzano-render.jpg",
-      "titulo": "Começou o Edifício Trezzano",
+      "titulo": "Começou o *Edifício Trezzano*",
       "nota": "Imagem do projeto · sujeita a alterações"
     },
     {
       "tipo": "mapa",
-      "titulo": "Onde fica",
+      "titulo": "Onde fica o *Trezzano*",
       "verticais": [
         {
           "nome": "R. Riachuelo",
@@ -82,7 +82,7 @@
     },
     {
       "tipo": "lista",
-      "titulo": "O que já foi feito",
+      "titulo": "O que já foi *feito*",
       "itens": [
         "Demolição do que havia no terreno",
         "Cortina de contenção",
@@ -91,12 +91,12 @@
     },
     {
       "tipo": "destaque",
-      "titulo": "Demolir, conter e nivelar segura todo o resto",
+      "titulo": "Demolir, conter e nivelar *segura todo o resto*",
       "texto": "A cortina de contenção impede que o solo e as construções vizinhas cedam durante a escavação. A terraplenagem deixa o terreno nivelado e compactado, para a fundação assentar sobre solo uniforme. Errar aqui não aparece em foto nenhuma. Aparece no prédio, anos depois."
     },
     {
       "tipo": "opcoes",
-      "titulo": "Dois tipos de apartamento",
+      "titulo": "Dois tipos de *apartamento*",
       "opcoes": [
         {
           "area": "64 m²",
@@ -132,12 +132,12 @@
       "tipo": "capa",
       "foto": "ferramentas/marketing/fotos-obra/obra-2026-11-15-1.jpg",
       "altura_foto": 840,
-      "titulo": "Edifício Trezzano",
+      "titulo": "Edifício *Trezzano*",
       "nota": "Acompanhe a obra por aqui."
     },
     {
       "tipo": "contato",
-      "titulo": "Entre em contato com a Marins",
+      "titulo": "Entre em contato com a *Marins*",
       "texto": "Para falar de compra, locação ou da obra do Trezzano.",
       "itens": [
         {
