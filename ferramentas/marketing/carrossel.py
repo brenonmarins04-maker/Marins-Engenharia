@@ -10,7 +10,7 @@ nunca como bloco chapado.
   python ferramentas/marketing/carrossel.py roteiros/obra-nova.json
 
 Tipos de carta:
-  capa      foto ocupando a carta inteira, cartão de texto por cima
+  capa      foto inteira, título e subtítulo sobre ela
   foto      igual à capa, com rótulo em vez de título
   lista     passos numerados, separados por filete
   destaque  uma frase grande e o parágrafo que a sustenta
@@ -49,11 +49,12 @@ def base():
     return Image.new("RGB", (L, A), BRANCO)
 
 
-def chapeu(d, y=52):
+def chapeu(d, y=52, cor=None):
     f = fonte(21, "SemiBold")
     txt = "MARINS ENGENHARIA  ·  SÃO CARLOS"
     esp = 4
-    escreve_espacado(d, ((L - largura(d, txt, f, esp)) / 2, y), txt, f, AZUL, esp)
+    escreve_espacado(d, ((L - largura(d, txt, f, esp)) / 2, y), txt, f,
+                     cor or AZUL, esp)
 
 
 def filete(d, x, y, larg=72):
@@ -91,7 +92,7 @@ def rotulo_topo(d, texto, x, y):
 
 # ---------- as cartas ----------
 
-def marca_centro(img, d, centro, y, altura=44):
+def marca_centro(img, d, centro, y, altura=44, cor=None, cor_sub=None):
     """Assinatura centralizada, para ir dentro do cartão de texto."""
     try:
         logo = Image.open(LOGO).convert("RGBA")
@@ -104,8 +105,8 @@ def marca_centro(img, d, centro, y, altura=44):
     if logo:
         img.paste(logo, (round(x), round(y)), logo)
         x += logo.width + 12
-    d.text((x, y + 1), "Marins", font=f1, fill=AZUL_ESC)
-    escreve_espacado(d, (x + 1, y + 27), "ENGENHARIA", f2, CINZA, 3)
+    d.text((x, y + 1), "Marins", font=f1, fill=cor or AZUL_ESC)
+    escreve_espacado(d, (x + 1, y + 27), "ENGENHARIA", f2, cor_sub or CINZA, 3)
 
 
 # O cartão de texto não divide a carta em duas faixas: ele flutua sobre a
@@ -156,12 +157,60 @@ def cartao_texto(img, d, titulo, nota, ancora=0.62, tam=(70, 42), linhas_max=3):
     return topo, topo + alt
 
 
+def veu(img, topo, altura, alfa_max, de_cima=True):
+    """Degradê escuro sobre a foto, para o texto branco ter contraste.
+
+    O ImageDraw não interpola alfa, então o degradê sai de uma tira de
+    1px esticada e entra como máscara de uma camada chapada.
+    """
+    tira = Image.new("L", (1, altura))
+    for y in range(altura):
+        u = y / max(1, altura - 1)
+        tira.putpixel((0, y), int(alfa_max * ((1 - u if de_cima else u) ** 0.85)))
+    camada = Image.new("RGBA", (L, altura), AZUL_ESC + (255,))
+    camada.putalpha(tira.resize((L, altura)))
+    base = img.convert("RGBA")
+    base.alpha_composite(camada, (0, topo))
+    return base.convert("RGB")
+
+
 def carta_capa(c):
+    """Título sobre a foto, subtítulo embaixo dele e a assinatura no pé.
+
+    É o formato do primeiro post do perfil: a foto ocupa a peça inteira e
+    o texto vive sobre ela, sem cartão. Sobre fundo escuro a cor de
+    destaque do título é o amarelo; sobre fundo claro é o azul.
+    """
     img = base()
     foto_cheia(img, caminho(c["foto"]))
     d = ImageDraw.Draw(img)
-    cartao_texto(img, d, c["titulo"], c.get("nota", ""),
-                 c.get("ancora", 0.64), (70, 42), 3)
+
+    f_t, linhas = ajusta_marcado(d, c["titulo"], 880, 78, 46, "Bold", 3)
+    passo_t = round(f_t.size * 1.16)
+    f_s = fonte(33, "SemiBold")
+    linhas_s = quebra(d, c["subtitulo"], f_s, 820) if c.get("subtitulo") else []
+    f_n = fonte(23, "Regular")
+    linhas_n = quebra(d, c["nota"], f_n, 820) if c.get("nota") else []
+
+    y0 = 146
+    fim_texto = (y0 + len(linhas) * passo_t
+                 + (30 + len(linhas_s) * round(f_s.size * 1.34) if linhas_s else 0)
+                 + (20 + len(linhas_n) * round(f_n.size * 1.4) if linhas_n else 0))
+
+    img = veu(img, 0, min(A, fim_texto + 240), 242)
+    img = veu(img, A - 360, 360, 215, de_cima=False)
+    d = ImageDraw.Draw(img)
+
+    chapeu(d, 56, BRANCO)
+    y = escreve_marcado(d, linhas, f_t, L / 2, y0, passo_t, BRANCO, AMARELO)
+    if linhas_s:
+        y = centraliza(d, c["subtitulo"], f_s, 820, L / 2, y + 30,
+                       round(f_s.size * 1.34), BRANCO)
+    if linhas_n:
+        centraliza(d, c["nota"], f_n, 820, L / 2, y + 20,
+                   round(f_n.size * 1.4), (222, 230, 243))
+
+    marca_centro(img, d, L / 2, A - 162, 52, BRANCO, (205, 214, 230))
     return img
 
 

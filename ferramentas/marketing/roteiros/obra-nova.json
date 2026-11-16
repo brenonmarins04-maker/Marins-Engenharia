@@ -6,7 +6,8 @@
       "tipo": "capa",
       "foto": "ferramentas/marketing/fotos-obra/trezzano-render.jpg",
       "titulo": "Começou o *Edifício Trezzano*",
-      "nota": "Imagem do projeto · sujeita a alterações"
+      "nota": "Imagem do projeto · sujeita a alterações",
+      "subtitulo": "24 apartamentos no Centro de São Carlos."
     },
     {
       "tipo": "mapa",
@@ -131,9 +132,8 @@
     {
       "tipo": "capa",
       "foto": "ferramentas/marketing/fotos-obra/obra-2026-11-15-1.jpg",
-      "altura_foto": 840,
       "titulo": "Edifício *Trezzano*",
-      "nota": "Acompanhe a obra por aqui."
+      "subtitulo": "Acompanhe a obra por aqui."
     },
     {
       "tipo": "contato",
