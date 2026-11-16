@@ -193,69 +193,90 @@ def selo(d, texto, x, y, f, cor_texto=None, pad=(0, 0)):
     return (yy + 2) - y
 
 
+# O cartão de texto não divide o story em foto-em-cima/texto-embaixo:
+# ele flutua sobre a foto e é cortado pela borda esquerda, como se
+# continuasse fora do quadro. Daí SANGRA ser negativo.
+SANGRA = -70
+CARTAO_DIR = 900
+CARTAO_PAD = 60
+MARGEM = 80
+
+
+def marca_canto(img, d, x, y, altura=48):
+    """Assinatura à esquerda, para ir dentro do cartão."""
+    try:
+        logo = Image.open(LOGO).convert("RGBA")
+        logo = logo.resize((round(logo.width * altura / logo.height), altura), Image.LANCZOS)
+    except Exception:
+        logo = None
+    f1, f2 = fonte(24, "Bold"), fonte(13, "SemiBold")
+    if logo:
+        img.paste(logo, (round(x), round(y)), logo)
+        x += logo.width + 13
+    d.text((x, y + 2), "Marins", font=f1, fill=AZUL_ESC)
+    escreve_espacado(d, (x + 1, y + 30), "ENGENHARIA", f2, CINZA, 3)
+
+
 def monta(modelo, foto, titulo, texto, extra):
     img = fundo()
-    d = ImageDraw.Draw(img)
-    chapeu(img, d)
-
-    margem = 80
-    util = L - margem * 2
-    y = TOPO_SEGURO
-
-    # etiqueta do tipo de story
-    etiqueta = "ACOMPANHE A OBRA" if modelo == "obra" else "NOVO NO BLOG"
-    f_et = fonte(26, "Bold")
-    y += selo(d, etiqueta, margem, y, f_et) + 34
-
-    # título
-    f_tit, linhas = ajusta(d, titulo, util, 86, 48, "Bold", 3)
-    for ln in linhas:
-        d.text((margem, y), ln, font=f_tit, fill=AZUL_ESC)
-        y += round(f_tit.size * 1.16)
-    y += 10
-
-    y += 30
-
-    # Tudo abaixo da foto é medido ANTES, para a foto receber só o que sobra.
-    # Sem isso a última linha do texto e a data se sobrepõem.
-    f_txt = fonte(34, "Regular")
-    linhas_txt = quebra(d, texto, f_txt, util) if texto else []
-    passo_txt = round(f_txt.size * 1.42)
-    alt_txt = len(linhas_txt) * passo_txt + (30 if linhas_txt else 0)
-
-    f_ex = fonte(28, "SemiBold")
-    alt_extra = (f_ex.size + 34 if modelo == "obra" else f_ex.size + 56) if extra else 0
-
-    alt_foto = max(420, min(1020, BASE_SEGURA - y - alt_txt - alt_extra - 30))
-
     if foto and os.path.exists(foto):
-        # a foto sangra de ponta a ponta: no celular cada pixel conta
-        cartao = cartao_foto(foto, L, alt_foto, raio=0)
-        img.paste(cartao, (0, y), cartao)
-        y += alt_foto + 38
+        cartao = cartao_foto(foto, L, A, raio=0)
+        img.paste(cartao, (0, 0), cartao)
     else:
         print("   aviso: foto nao encontrada, story sai sem imagem")
+    d = ImageDraw.Draw(img)
 
-    for ln in linhas_txt:
-        d.text((margem, y), ln, font=f_txt, fill=CINZA)
-        y += passo_txt
+    larg = CARTAO_DIR - MARGEM - CARTAO_PAD
+    etiqueta = "ACOMPANHE A OBRA" if modelo == "obra" else "NOVO NO BLOG"
+    f_et = fonte(26, "Bold")
+
+    f_tit, linhas = ajusta(d, titulo, larg, 76, 46, "Bold", 3)
+    passo_tit = round(f_tit.size * 1.16)
+    f_txt = fonte(32, "Regular")
+    linhas_txt = quebra(d, texto, f_txt, larg) if texto else []
+    passo_txt = round(f_txt.size * 1.42)
+    f_ex = fonte(28, "SemiBold")
+
+    alt = (CARTAO_PAD
+           + f_et.size + 16 + 2 + 34           # etiqueta e filete
+           + len(linhas) * passo_tit
+           + (22 + len(linhas_txt) * passo_txt if linhas_txt else 0)
+           + (30 + f_ex.size + 14 if extra else 0)
+           + 32 + 1 + 26 + 50                  # fio e assinatura
+           + CARTAO_PAD)
+
+    topo = round(A * 0.60 - alt / 2)
+    topo = max(TOPO_SEGURO, min(BASE_SEGURA - alt, topo))
+    d.rectangle([SANGRA, topo, CARTAO_DIR, topo + alt], fill=BRANCO)
+
+    y = topo + CARTAO_PAD
+    y += selo(d, etiqueta, MARGEM, y, f_et) + 34
+
+    for ln in linhas:
+        d.text((MARGEM, y), ln, font=f_tit, fill=AZUL_ESC)
+        y += passo_tit
     if linhas_txt:
-        y += 30
+        y += 22
+        for ln in linhas_txt:
+            d.text((MARGEM, y), ln, font=f_txt, fill=CINZA)
+            y += passo_txt
 
-    # linha final: data da obra, ou a chamada do blog
     if extra:
+        y += 30
         if modelo == "obra":
-            d.text((margem, y), extra, font=f_ex, fill=CINZA)
+            d.text((MARGEM, y), extra, font=f_ex, fill=CINZA)
         else:
-            d.text((margem, y), extra, font=f_ex, fill=AZUL)
-            # a Raleway nao traz o glifo da seta: saia um quadradinho.
-            # Por isso a seta e desenhada a mao.
-            sx = margem + d.textlength(extra, font=f_ex) + 18
+            d.text((MARGEM, y), extra, font=f_ex, fill=AZUL)
+            # a Raleway nao traz o glifo U+2192: saia um quadradinho.
+            sx = MARGEM + d.textlength(extra, font=f_ex) + 18
             sy = y + f_ex.size * 0.62
             d.line([sx, sy, sx + 26, sy], fill=AZUL, width=3)
             d.polygon([(sx + 32, sy), (sx + 20, sy - 7), (sx + 20, sy + 7)], fill=AZUL)
+        y += f_ex.size + 14
 
-    rodape(img, d)
+    y += 32
+    d.rectangle([MARGEM, y, CARTAO_DIR - CARTAO_PAD, y + 1], fill=LINHA)
+    marca_canto(img, d, MARGEM, y + 26)
     return img
 
 

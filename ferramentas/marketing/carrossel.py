@@ -10,8 +10,8 @@ nunca como bloco chapado.
   python ferramentas/marketing/carrossel.py roteiros/obra-nova.json
 
 Tipos de carta:
-  capa      foto sangrando no alto, título embaixo no claro
-  foto      foto sangrando, texto embaixo
+  capa      foto ocupando a carta inteira, cartão de texto por cima
+  foto      igual à capa, com rótulo em vez de título
   lista     passos numerados, separados por filete
   destaque  uma frase grande e o parágrafo que a sustenta
   opcoes    duas colunas comparando tipologias
@@ -89,47 +89,90 @@ def rotulo_topo(d, texto, x, y):
     return f.size + 14
 
 
-def foto_topo(img, caminho_foto, altura):
-    """Foto sangrando de ponta a ponta no alto da carta."""
-    cartao = cartao_foto(caminho_foto, L, altura, raio=0)
+# ---------- as cartas ----------
+
+def marca_canto(img, d, x, y, altura=44):
+    """Assinatura alinhada à esquerda, para ir dentro do cartão de texto."""
+    try:
+        logo = Image.open(LOGO).convert("RGBA")
+        logo = logo.resize((round(logo.width * altura / logo.height), altura), Image.LANCZOS)
+    except Exception:
+        logo = None
+    f1, f2 = fonte(22, "Bold"), fonte(12, "SemiBold")
+    if logo:
+        img.paste(logo, (round(x), round(y)), logo)
+        x += logo.width + 12
+    d.text((x, y + 1), "Marins", font=f1, fill=AZUL_ESC)
+    escreve_espacado(d, (x + 1, y + 27), "ENGENHARIA", f2, CINZA, 3)
+
+
+# O cartão de texto não divide a carta em duas faixas: ele flutua sobre a
+# foto e é cortado pela borda esquerda do post, como se continuasse fora
+# do quadro. Por isso SANGRA é negativo.
+SANGRA = -64
+CARTAO_DIR = 868
+CARTAO_PAD = 56
+
+
+def foto_cheia(img, caminho_foto):
+    cartao = cartao_foto(caminho_foto, L, A, raio=0)
     img.paste(cartao, (0, 0), cartao)
 
 
-# ---------- as cartas ----------
+def cartao_texto(img, d, titulo, nota, ancora=0.62, tam=(70, 42), linhas_max=3):
+    """Desenha o cartão branco por cima da foto e devolve a caixa usada."""
+    larg_texto = CARTAO_DIR - MARGEM - CARTAO_PAD
+
+    f_t, linhas = ajusta(d, titulo, larg_texto, tam[0], tam[1], "Bold", linhas_max)
+    passo_t = round(f_t.size * 1.16)
+    f_n = fonte(26, "Regular")
+    linhas_n = quebra(d, nota, f_n, larg_texto) if nota else []
+    passo_n = round(f_n.size * 1.42)
+
+    alt = (CARTAO_PAD                       # respiro de cima
+           + 2 + 30                         # filete amarelo
+           + len(linhas) * passo_t
+           + (18 + len(linhas_n) * passo_n if linhas_n else 0)
+           + 34 + 1 + 24                    # fio e assinatura
+           + 46
+           + CARTAO_PAD)
+
+    topo = round(A * ancora - alt / 2)
+    topo = max(60, min(A - alt - 60, topo))
+    d.rectangle([SANGRA, topo, CARTAO_DIR, topo + alt], fill=BRANCO)
+
+    y = topo + CARTAO_PAD
+    filete(d, MARGEM, y)
+    y += 32
+    for ln in linhas:
+        d.text((MARGEM, y), ln, font=f_t, fill=AZUL_ESC)
+        y += passo_t
+    if linhas_n:
+        y += 18
+        for ln in linhas_n:
+            d.text((MARGEM, y), ln, font=f_n, fill=CINZA)
+            y += passo_n
+    y += 34
+    d.rectangle([MARGEM, y, CARTAO_DIR - CARTAO_PAD, y + 1], fill=LINHA)
+    marca_canto(img, d, MARGEM, y + 24)
+    return topo, topo + alt
+
 
 def carta_capa(c):
     img = base()
-    alt_foto = c.get("altura_foto", 820)
-    foto_topo(img, caminho(c["foto"]), alt_foto)
+    foto_cheia(img, caminho(c["foto"]))
     d = ImageDraw.Draw(img)
-
-    y = alt_foto + 54
-    f, linhas = ajusta(d, c["titulo"], UTIL, 74, 44, "Bold", 3)
-    filete(d, MARGEM, y - 26)
-    for ln in linhas:
-        d.text((MARGEM, y), ln, font=f, fill=AZUL_ESC)
-        y += round(f.size * 1.16)
-    if c.get("nota"):
-        fn = fonte(21, "Regular")
-        d.text((MARGEM, y + 14), c["nota"], font=fn, fill=CINZA)
-    marca(img, d)
+    cartao_texto(img, d, c["titulo"], c.get("nota", ""),
+                 c.get("ancora", 0.64), (70, 42), 3)
     return img
 
 
 def carta_foto(c):
     img = base()
-    alt_foto = c.get("altura_foto", 800)
-    foto_topo(img, caminho(c["foto"]), alt_foto)
+    foto_cheia(img, caminho(c["foto"]))
     d = ImageDraw.Draw(img)
-
-    y = alt_foto + 50
-    if c.get("rotulo"):
-        y += rotulo_topo(d, c["rotulo"], MARGEM, y) + 26
-    f, linhas = ajusta(d, c["texto"], UTIL, 38, 26, "Regular", 5)
-    for ln in linhas:
-        d.text((MARGEM, y), ln, font=f, fill=CINZA)
-        y += round(f.size * 1.44)
-    marca(img, d)
+    cartao_texto(img, d, c.get("rotulo") or c.get("titulo", ""), c.get("texto", ""),
+                 c.get("ancora", 0.64), (58, 38), 3)
     return img
 
 
