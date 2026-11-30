@@ -7,6 +7,118 @@
    ============================================================ */
 const BLOG = [
   {
+    id: "como-escolher-andar-apartamento-sao-carlos",
+    data: "30 de novembro de 2026",
+    foto: "assets/img/blog/como-escolher-andar-apartamento.webp",
+    fotoMini: "assets/img/blog/como-escolher-andar-apartamento-mini.webp",
+    alt: "Entrada do Edifício Trentino, na Rua Padre Teixeira, 1456, com caixas de correio, portão da garagem e canteiro de plantas na calçada",
+    titulo: "Como escolher o andar do apartamento em São Carlos",
+    resumo: "Andar baixo ou alto: o que muda em barulho, vista, ventilação, elevador e rotina, e o que conferir na visita antes de escolher.",
+    seo: {
+      kw: "como escolher o andar do apartamento em São Carlos",
+      meta: "Como escolher o andar do apartamento em São Carlos: barulho, vista, ventilação, elevador e o que conferir na visita antes de decidir a compra.",
+      categoria: "Compra de imóvel",
+      leitura: "4 min de leitura",
+      atualizado: "Atualizado em 30 de novembro de 2026"
+    },
+    resumoRapido: "Não existe andar certo para todo mundo. Andares baixos costumam ter acesso mais rápido e mais ruído da rua. Andares altos costumam ter mais vista e ventilação, mas dependem do elevador. O melhor caminho é visitar, conferir a unidade e pesar o que importa na sua rotina.",
+    intro: "Ao comprar um apartamento, o andar entra na conversa quase sempre. Há quem prefira estar perto do chão e há quem queira vista. Este texto explica o que costuma mudar de um andar para outro e o que conferir na visita, sem tratar nenhuma escolha como a melhor em todos os casos.",
+    secoes: [
+      {
+        titulo: "O que costuma mudar de um andar para outro",
+        paragrafos: [
+          "Em geral, o andar influencia quatro pontos: o barulho que chega da rua, a vista, a ventilação e a rotina de subir e descer. Cada prédio e cada rua se comportam de um jeito, por isso a regra vale como ponto de partida, não como garantia."
+        ],
+        bullets: [
+          "Barulho: andares baixos ficam mais próximos do trânsito e da calçada.",
+          "Vista: andares altos tendem a ter horizonte mais aberto.",
+          "Ventilação e luz: dependem da face da unidade e dos prédios vizinhos.",
+          "Acesso: andares baixos facilitam a chegada, e os altos dependem mais do elevador."
+        ],
+        callout: null
+      },
+      {
+        titulo: "Andar baixo: quando faz sentido",
+        paragrafos: [
+          "Quem tem criança pequena, idoso em casa ou muita carga para subir costuma valorizar o acesso rápido. Em caso de pane no elevador, subir poucos lances pesa menos.",
+          "Em compensação, vale prestar atenção ao ruído da rua e à privacidade, já que janelas e sacada ficam mais próximas de quem passa."
+        ],
+        bullets: [],
+        callout: null
+      },
+      {
+        titulo: "Andar alto: quando faz sentido",
+        paragrafos: [
+          "Quem busca vista aberta, mais silêncio e mais privacidade costuma preferir os andares de cima. A ventilação também tende a ser melhor quando nada bloqueia as janelas.",
+          "O ponto de atenção é a dependência do elevador. Vale conferir a manutenção do equipamento e como o condomínio lida com paradas para reparo."
+        ],
+        bullets: [],
+        callout: { tipo: "info", texto: "O custo e a rotina do elevador estão no texto sobre manutenção e custo do elevador em prédio em São Carlos." }
+      },
+      {
+        titulo: "O que conferir na visita",
+        paragrafos: [
+          "Nenhuma regra substitui a visita. Se possível, vá em horários diferentes do dia."
+        ],
+        bullets: [
+          "Ruído da rua com a janela aberta e com a janela fechada.",
+          "Para onde a janela e a sacada estão voltadas e quando o sol entra.",
+          "O que aparece da janela: outros prédios, telhados, árvores ou o horizonte.",
+          "Distância até o elevador, a escada e o apartamento vizinho.",
+          "Se a unidade fica sobre a garagem, o hall ou a área comum.",
+          "Quanto tempo leva entre a garagem e a porta do apartamento."
+        ],
+        callout: null
+      },
+      {
+        titulo: "Andar e revenda",
+        paragrafos: [
+          "Para quem pensa em revender ou alugar no futuro, vale lembrar que cada comprador tem uma preferência. Alguns procuram andares altos, outros priorizam o acesso. Escolher pelo que combina com a sua rotina costuma ser mais seguro do que tentar adivinhar o gosto de quem virá depois.",
+          "Não há como prometer que um andar valorize mais do que outro. Compare o que está à venda no mesmo prédio e converse com o time de vendas."
+        ],
+        bullets: [],
+        callout: null
+      },
+      {
+        titulo: "O que a Marins informa",
+        paragrafos: [
+          "Segundo os dados da Marins Engenharia, o Edifício Trentino, na Rua Padre Teixeira, 1456, tem 1 torre com 24 apartamentos. Os apartamentos disponíveis para venda estão no 1º, 2º, 4º e 6º andares.",
+          "A foto que abre este texto mostra a entrada do Trentino. Para saber o que cada unidade oferece em vista, barulho e posição, o caminho é visitar o prédio com o time de vendas."
+        ],
+        bullets: [],
+        callout: { tipo: "info", texto: "Entre os edifícios da Marins, o Trentino é o que tem apartamentos à venda atualmente." }
+      }
+    ],
+    tabela: {
+      titulo: "Andar baixo e andar alto em geral",
+      colunas: ["Ponto", "Andar baixo", "Andar alto"],
+      linhas: [
+        ["Ruído da rua", "Tende a chegar mais", "Tende a chegar menos"],
+        ["Vista", "Mais próxima do nível da rua", "Em geral mais aberta"],
+        ["Acesso", "Mais rápido, menos dependente do elevador", "Depende mais do elevador"],
+        ["O que conferir", "Privacidade e ruído", "Manutenção do elevador e ventilação"]
+      ],
+      destaque: null
+    },
+    faq: [
+      { p: "Andar alto é sempre melhor?",
+        r: "Não. Depende da rotina. Quem prioriza acesso rápido pode preferir andares baixos, e quem busca vista e silêncio costuma preferir os altos." },
+      { p: "O andar muda o barulho dentro do apartamento?",
+        r: "Em geral, andares baixos recebem mais ruído da rua. Mas a rua, a janela e o projeto também pesam, então vale testar na visita." },
+      { p: "O andar interfere na luz e na ventilação?",
+        r: "Pode interferir, junto com a face da unidade e os prédios vizinhos. Visite em horários diferentes para conferir." },
+      { p: "Um andar valoriza mais na revenda?",
+        r: "Não há como garantir. A preferência varia de comprador para comprador, e o melhor critério é a sua própria rotina." },
+      { p: "Quais andares têm apartamentos à venda no Trentino?",
+        r: "Segundo os dados da Marins Engenharia, há unidades no 1º, 2º, 4º e 6º andares. Para confirmar a disponibilidade, fale com o time de vendas pelo WhatsApp (16) 99766-7976 ou pelo e-mail vendas@marinsengenharia.com.br." }
+    ],
+    cta: {
+      titulo: "Visite o Trentino",
+      texto: "Fale com o time de vendas da Marins Engenharia para agendar uma visita aos apartamentos disponíveis em São Carlos."
+    },
+    fontes: []
+  },
+  {
     id: "sacada-envidracada-sao-carlos",
     data: "27 de novembro de 2026",
     foto: "assets/img/blog/sacada-envidracada-fachada-edificio.jpg",
