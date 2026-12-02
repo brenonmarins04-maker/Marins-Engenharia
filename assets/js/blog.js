@@ -7,6 +7,117 @@
    ============================================================ */
 const BLOG = [
   {
+    id: "insolacao-face-apartamento-sao-carlos",
+    data: "2 de dezembro de 2026",
+    foto: "assets/img/blog/insolacao-face-apartamento.webp",
+    fotoMini: "assets/img/blog/insolacao-face-apartamento-mini.webp",
+    alt: "Garagem do Edifício Trentino, da Marins Engenharia, com sol e sombra projetados no piso de bloco intertravado e janelas da fachada ao fundo",
+    titulo: "Insolação e face do apartamento: o que conferir antes de comprar",
+    resumo: "Como o sol entra no apartamento ao longo do dia, o que a face da unidade muda em luz e calor e como conferir isso na visita.",
+    seo: {
+      kw: "insolação do apartamento em São Carlos",
+      meta: "Insolação do apartamento em São Carlos: como a face da unidade muda a luz, o calor e o conforto ao longo do dia, e o que conferir na visita.",
+      categoria: "Compra de imóvel",
+      leitura: "4 min de leitura",
+      atualizado: "Atualizado em 2 de dezembro de 2026"
+    },
+    resumoRapido: "Insolação é a quantidade de sol que entra no apartamento ao longo do dia. Ela depende da face para onde a sala, os quartos e a sacada estão voltados, e também dos prédios vizinhos. Não existe face certa para todo mundo: o que importa é combinar a luz e o calor com a sua rotina, e conferir na visita, em horários diferentes.",
+    intro: "Duas unidades do mesmo prédio podem ter luz e temperatura bem diferentes, só porque olham para lados opostos. Este texto explica o que é insolação, o que a face do apartamento muda no dia a dia e como conferir isso antes de comprar, sem tratar nenhuma face como a melhor em todos os casos.",
+    secoes: [
+      {
+        titulo: "O que é insolação e o que é face",
+        paragrafos: [
+          "A face é o lado para onde as janelas e a sacada estão voltadas. A insolação é o quanto de sol direto cada ambiente recebe, e em que horário. Uma coisa leva à outra: a face define, em boa parte, quando o sol entra.",
+          "No Brasil, o sol nasce a leste e se põe a oeste. Por isso, ambientes voltados para o leste costumam receber sol de manhã, e os voltados para o oeste recebem sol à tarde, justamente quando o dia está mais quente."
+        ],
+        bullets: [],
+        callout: null
+      },
+      {
+        titulo: "Sol da manhã e sol da tarde",
+        paragrafos: [
+          "O sol da manhã costuma ser mais ameno e ajuda a clarear a casa cedo. O sol da tarde tende a esquentar mais o ambiente, principalmente no verão. Para quem passa o dia fora, isso pode importar menos. Para quem trabalha em casa ou chega à tarde, pesa mais."
+        ],
+        bullets: [
+          "Quarto com sol da manhã: acorda mais cedo com a claridade, a menos que a cortina segure.",
+          "Sala e sacada com sol da tarde: podem esquentar mais no fim do dia.",
+          "Ambiente sem sol direto: tende a ser mais fresco, mas pode pedir luz acesa durante o dia."
+        ],
+        callout: null
+      },
+      {
+        titulo: "Luz natural, calor e conta de luz",
+        paragrafos: [
+          "Mais sol significa mais luz natural, o que reduz a necessidade de lâmpada acesa durante o dia. Em compensação, ambientes muito expostos podem esquentar e pedir ventilador ou ar-condicionado. Já os pouco ensolarados podem acumular umidade se a ventilação for fraca.",
+          "Não há como prever a conta de luz de uma unidade só pela face. O que dá para fazer é observar como o ambiente se comporta ao longo do dia."
+        ],
+        bullets: [],
+        callout: null
+      },
+      {
+        titulo: "O que os prédios vizinhos mudam",
+        paragrafos: [
+          "A face é só metade da conta. Um prédio vizinho mais alto, uma árvore grande ou a própria sombra do edifício podem bloquear o sol em certos horários, principalmente nos andares mais baixos. Um andar acima, a mesma face pode receber bem mais luz.",
+          "É por isso que a escolha do andar e a da face andam juntas."
+        ],
+        bullets: [],
+        callout: { tipo: "info", texto: "Para o efeito do andar em barulho, vista e ventilação, veja o texto sobre como escolher o andar do apartamento em São Carlos." }
+      },
+      {
+        titulo: "Como conferir na visita",
+        paragrafos: [
+          "Uma visita só ao meio-dia mostra uma parte da história. Se puder, volte em outro horário."
+        ],
+        bullets: [
+          "Visite de manhã e no fim da tarde e compare a luz em cada ambiente.",
+          "Veja para onde a janela da sala, a dos quartos e a sacada estão voltadas.",
+          "Observe se algum prédio ou árvore bloqueia o sol em algum horário.",
+          "Confira se as janelas abrem o suficiente para ventilar o ambiente.",
+          "Pergunte se a sacada tem vidro, cortina ou outra proteção contra o sol forte.",
+          "Use a bússola do celular para anotar a face de cada ambiente."
+        ],
+        callout: null
+      },
+      {
+        titulo: "O que a Marins informa",
+        paragrafos: [
+          "Os dados da Marins Engenharia não informam a face solar das unidades. Por isso, este texto não afirma quais apartamentos recebem sol de manhã ou à tarde.",
+          "Segundo esses dados, o Edifício Trentino, na Rua Padre Teixeira, 1456, tem apartamentos de 2 dormitórios (1 suíte), sala dois ambientes e varanda gourmet. A foto que abre este texto mostra a garagem do prédio, com a luz do sol e a sombra do edifício sobre o piso. Para saber como o sol entra em cada unidade, o caminho é visitar o prédio com o time de vendas."
+        ],
+        bullets: [],
+        callout: null
+      }
+    ],
+    tabela: {
+      titulo: "Sol da manhã e sol da tarde em geral",
+      colunas: ["Ponto", "Sol da manhã", "Sol da tarde"],
+      linhas: [
+        ["Temperatura", "Em geral mais amena", "Tende a esquentar mais"],
+        ["Luz natural", "Clareia a casa cedo", "Ilumina até o fim do dia"],
+        ["Para quem pesa mais", "Quem acorda cedo", "Quem trabalha em casa ou chega à tarde"],
+        ["O que conferir", "Cortina no quarto", "Proteção na sala e na sacada"]
+      ],
+      destaque: null
+    },
+    faq: [
+      { p: "Existe uma face melhor para o apartamento?",
+        r: "Não. Depende da rotina, do clima que você prefere dentro de casa e do que há ao redor do prédio. O mais seguro é conferir na visita." },
+      { p: "O sol da tarde esquenta mais o apartamento?",
+        r: "Em geral, sim, porque chega depois de o dia já ter esquentado. O efeito varia com o tamanho das janelas, a ventilação e a proteção da sacada." },
+      { p: "O andar muda a insolação?",
+        r: "Pode mudar. Em andares mais baixos, prédios vizinhos e árvores bloqueiam o sol com mais frequência. Visite em horários diferentes para conferir." },
+      { p: "Como descobrir a face de um apartamento?",
+        r: "Peça a implantação do prédio ao time de vendas e use a bússola do celular na visita para ver para onde cada janela está voltada." },
+      { p: "A Marins informa a face das unidades do Trentino?",
+        r: "Os dados da Marins Engenharia não trazem essa informação. Para saber como o sol entra em cada apartamento, fale com o time de vendas pelo WhatsApp (16) 99766-7976 ou pelo e-mail vendas@marinsengenharia.com.br." }
+    ],
+    cta: {
+      titulo: "Visite o Trentino",
+      texto: "Fale com o time de vendas da Marins Engenharia para agendar uma visita aos apartamentos disponíveis em São Carlos."
+    },
+    fontes: []
+  },
+  {
     id: "como-escolher-andar-apartamento-sao-carlos",
     data: "30 de novembro de 2026",
     foto: "assets/img/blog/como-escolher-andar-apartamento.webp",
