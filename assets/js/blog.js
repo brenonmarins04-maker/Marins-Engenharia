@@ -7,6 +7,129 @@
    ============================================================ */
 const BLOG = [
   {
+    id: "primeiro-imovel-por-onde-comecar-sao-carlos",
+    data: "4 de dezembro de 2026",
+    foto: "assets/img/blog/primeiro-imovel-por-onde-comecar.webp",
+    fotoMini: "assets/img/blog/primeiro-imovel-por-onde-comecar-mini.webp",
+    alt: "Entrada do Edifício Turim, da Marins Engenharia, à noite, com letreiro iluminado sobre parede de tijolinho, interfone e jardim na calçada",
+    titulo: "Primeiro imóvel em São Carlos: por onde começar",
+    resumo: "Um roteiro simples para quem vai comprar o primeiro apartamento: orçamento, necessidades, localização, documentos e visita.",
+    seo: {
+      kw: "primeiro imóvel em São Carlos",
+      meta: "Primeiro imóvel em São Carlos: por onde começar, do orçamento e da escolha da localização até os documentos e a visita ao apartamento.",
+      categoria: "Compra de imóvel",
+      leitura: "4 min de leitura",
+      atualizado: "Atualizado em 4 de dezembro de 2026"
+    },
+    resumoRapido: "Para comprar o primeiro imóvel, comece pelo orçamento e pelo que você realmente precisa no dia a dia. Depois defina a região, compare opções, visite com calma e confira os documentos antes de assinar. Ir em etapas evita decidir por impulso e deixa claro o que cabe no seu bolso.",
+    intro: "Comprar o primeiro imóvel traz muitas dúvidas ao mesmo tempo. Este texto organiza o caminho em etapas, da conta do orçamento à visita ao apartamento, sem prometer valor, prazo ou retorno. A ideia é que você saiba o que decidir primeiro e o que perguntar em cada fase.",
+    secoes: [
+      {
+        titulo: "Comece pelo orçamento",
+        paragrafos: [
+          "Antes de olhar anúncios, some quanto você tem para dar de entrada e quanto pode pagar por mês sem apertar as outras contas. Lembre que o preço do imóvel não é o único gasto da compra.",
+          "Considere também o que vem depois da assinatura: despesas de documentação, taxa de condomínio, mudança e a mobília."
+        ],
+        bullets: [
+          "Valor disponível para a entrada.",
+          "Parcela mensal que cabe no orçamento.",
+          "Custos de documentação e registro.",
+          "Condomínio e contas da casa.",
+          "Mudança e móveis."
+        ],
+        callout: null
+      },
+      {
+        titulo: "Liste o que você precisa e o que é desejo",
+        paragrafos: [
+          "Separe o que é indispensável do que seria bom ter. Número de dormitórios, vaga de garagem, suíte e varanda mudam o preço e o tamanho do apartamento.",
+          "Pense também no futuro próximo. Se a ideia é morar pouco tempo e revender, ou alugar mais tarde, isso pesa na escolha da planta."
+        ],
+        bullets: [],
+        callout: { tipo: "info", texto: "Para ajudar nessa lista, veja os textos sobre suíte ou dormitório simples na hora de revender e sobre como ler uma planta." }
+      },
+      {
+        titulo: "Escolha a região com a sua rotina em mente",
+        paragrafos: [
+          "A localização define o tempo de deslocamento, o barulho e o que você tem a pé. Pense no caminho até o trabalho ou a faculdade, em mercado, farmácia e transporte.",
+          "Vá ao local em horários diferentes, inclusive à noite, para ver como a rua funciona fora do horário comercial."
+        ],
+        bullets: [],
+        callout: null
+      },
+      {
+        titulo: "Entenda como será o pagamento",
+        paragrafos: [
+          "Muitas pessoas compram com parte à vista e parte financiada. Se for financiar, o banco faz a análise de crédito e a avaliação do imóvel, e as condições variam de acordo com a instituição.",
+          "Peça a simulação por escrito e compare o valor total pago ao final, não só a parcela."
+        ],
+        bullets: [],
+        callout: null
+      },
+      {
+        titulo: "Confira os documentos",
+        paragrafos: [
+          "Antes de assinar, peça os documentos do imóvel e do vendedor e leia o contrato com calma. Em caso de dúvida, vale consultar um profissional de confiança.",
+          "O processo costuma passar por escritura e registro em cartório, e a compra só se completa nessa etapa."
+        ],
+        bullets: [],
+        callout: { tipo: "info", texto: "Veja também os textos sobre escritura e registro em cartório e sobre os documentos para comprar apartamento em São Carlos." }
+      },
+      {
+        titulo: "Visite e confira o apartamento",
+        paragrafos: [
+          "Na visita, olhe o que as fotos não mostram: ventilação, luz, barulho, estado das áreas comuns e organização do prédio."
+        ],
+        bullets: [
+          "Visite em mais de um horário.",
+          "Abra janelas e torneiras e confira os acabamentos.",
+          "Veja garagem, hall e áreas comuns.",
+          "Pergunte o valor do condomínio e o que ele cobre.",
+          "Anote as dúvidas e peça as respostas por escrito."
+        ],
+        callout: null
+      },
+      {
+        titulo: "O que a Marins informa",
+        paragrafos: [
+          "Segundo os dados da Marins Engenharia, a empresa atua há 25 anos em São Carlos e incorpora e constrói prédios residenciais. O único empreendimento com apartamentos à venda hoje é o Edifício Trentino, na Rua Padre Teixeira, 1456, com unidades de 2 dormitórios (1 suíte) e 64,52 m².",
+          "A foto que abre este texto mostra a entrada do Edifício Turim, na Rua São Joaquim, 1885. Valores e condições do Trentino devem ser consultados com o time de vendas."
+        ],
+        bullets: [],
+        callout: null
+      }
+    ],
+    tabela: {
+      titulo: "Etapas para comprar o primeiro imóvel",
+      colunas: ["Etapa", "O que fazer", "Pergunta-chave"],
+      linhas: [
+        ["Orçamento", "Somar entrada, parcela e custos extras", "Quanto posso pagar por mês?"],
+        ["Necessidades", "Listar o indispensável e o desejável", "O que não pode faltar?"],
+        ["Região", "Testar o trajeto e a rua em horários diferentes", "A rotina funciona aqui?"],
+        ["Pagamento", "Pedir simulação por escrito", "Quanto pago no total?"],
+        ["Documentos", "Ler o contrato e conferir a papelada", "Está tudo regular?"]
+      ],
+      destaque: null
+    },
+    faq: [
+      { p: "Por onde começar a comprar o primeiro imóvel?",
+        r: "Pelo orçamento: defina a entrada e a parcela mensal que cabem na sua vida. Depois liste o que você precisa e escolha a região." },
+      { p: "Preciso financiar para comprar?",
+        r: "Não necessariamente. Muitas pessoas combinam recursos próprios com financiamento, e outras pagam de outras formas. Peça as condições por escrito e compare." },
+      { p: "Quais custos existem além do preço do imóvel?",
+        r: "Em geral há despesas de documentação e registro, condomínio, mudança e móveis. Confirme cada uma antes de fechar." },
+      { p: "Vale a pena visitar mais de uma vez?",
+        r: "Sim. Ver o apartamento e a rua em horários diferentes mostra luz, barulho e movimento que uma única visita pode esconder." },
+      { p: "Como falar com a Marins sobre o Trentino?",
+        r: "Pelo WhatsApp de vendas (16) 99766-7976 ou pelo e-mail vendas@marinsengenharia.com.br." }
+    ],
+    cta: {
+      titulo: "Visite o Trentino",
+      texto: "Fale com o time de vendas da Marins Engenharia para agendar uma visita aos apartamentos disponíveis em São Carlos."
+    },
+    fontes: []
+  },
+  {
     id: "insolacao-face-apartamento-sao-carlos",
     data: "2 de dezembro de 2026",
     foto: "assets/img/blog/insolacao-face-apartamento.webp",
