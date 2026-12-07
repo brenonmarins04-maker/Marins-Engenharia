@@ -7,6 +7,120 @@
    ============================================================ */
 const BLOG = [
   {
+    id: "animais-de-estimacao-condominio-sao-carlos",
+    data: "7 de dezembro de 2026",
+    foto: "assets/img/blog/animais-estimacao-condominio.jpg",
+    fotoMini: "assets/img/blog/animais-estimacao-condominio.jpg",
+    alt: "Hall de prédio da Marins Engenharia com painel ripado de madeira, espelho orgânico, mesa lateral, duas poltronas e plantas",
+    titulo: "Animais de estimação em condomínio em São Carlos",
+    resumo: "Como as regras do condomínio tratam cães e gatos, o que conferir antes de comprar e como manter a boa convivência nas áreas comuns.",
+    seo: {
+      kw: "animais de estimação em condomínio em São Carlos",
+      meta: "Animais de estimação em condomínio em São Carlos: onde ficam as regras, o que conferir antes de comprar e como manter a convivência nas áreas comuns.",
+      categoria: "Vida no condomínio",
+      leitura: "4 min de leitura",
+      atualizado: "Atualizado em 7 de dezembro de 2026"
+    },
+    resumoRapido: "Quem tem cão ou gato precisa conferir as regras do prédio antes de comprar. Elas ficam na convenção e no regimento interno e costumam tratar de circulação nas áreas comuns, uso do elevador, limpeza e barulho. Ler esses documentos e conversar com a administração evita surpresas depois da mudança.",
+    intro: "Para muita gente, o animal de estimação faz parte da família, e o apartamento precisa ser bom para ele também. Este texto explica, de forma geral, onde estão as regras sobre animais em um condomínio, o que perguntar antes de comprar e como manter a convivência com os vizinhos.",
+    secoes: [
+      {
+        titulo: "Onde ficam as regras",
+        paragrafos: [
+          "As regras de um condomínio estão na convenção e no regimento interno. A convenção define as bases da vida no prédio. O regimento detalha o dia a dia, como horários, uso das áreas comuns e conduta dos moradores.",
+          "Cada prédio tem os seus documentos, e eles podem ser diferentes entre si. Por isso, não vale supor que a regra de um edifício vale para outro."
+        ],
+        bullets: [],
+        callout: { tipo: "info", texto: "Peça uma cópia da convenção e do regimento interno antes de fechar a compra e leia a parte sobre animais." }
+      },
+      {
+        titulo: "O que as regras costumam tratar",
+        paragrafos: [
+          "Os pontos abaixo aparecem com frequência nos regimentos, mas o que vale é o texto do seu prédio."
+        ],
+        bullets: [
+          "Como o animal circula nas áreas comuns, por exemplo, no colo ou na guia.",
+          "Se há elevador ou entrada preferencial para quem está com animal.",
+          "Quem recolhe e limpa a sujeira que o animal deixar em área comum.",
+          "O que fazer com latidos e barulho, principalmente à noite.",
+          "Se existe limite para o porte ou para o número de animais."
+        ],
+        callout: null
+      },
+      {
+        titulo: "O que conferir no apartamento",
+        paragrafos: [
+          "Além das regras, o espaço também conta. Veja se o apartamento tem lugar para a caminha, a comida e a água, e como é o piso, que pode ser mais ou menos escorregadio.",
+          "Se há varanda ou sacada, confira o fechamento e o guarda-corpo. Gatos e cães pequenos podem exigir proteção extra, e qualquer instalação precisa seguir o que o condomínio permite."
+        ],
+        bullets: [],
+        callout: null
+      },
+      {
+        titulo: "Convivência com os vizinhos",
+        paragrafos: [
+          "Boa parte dos conflitos vem de barulho e de sujeira. O tutor é responsável pelo animal e por tudo o que ele causar nas áreas comuns.",
+          "Quando surgir uma queixa, o caminho mais simples é conversar com o vizinho e, se não resolver, levar o assunto à administração. Ela segue o que o regimento prevê."
+        ],
+        bullets: [],
+        callout: null
+      },
+      {
+        titulo: "O que perguntar antes de comprar",
+        paragrafos: [
+          "Leve a lista abaixo para a conversa com a construtora ou com a administração do prédio."
+        ],
+        bullets: [
+          "O que a convenção e o regimento dizem sobre animais.",
+          "Se há restrição de porte, espécie ou quantidade.",
+          "Por onde o animal pode circular e quais áreas são proibidas.",
+          "Como o condomínio trata reclamações de barulho.",
+          "Se há espaço externo próximo para passear com o animal."
+        ],
+        callout: null
+      },
+      {
+        titulo: "O que a Marins informa",
+        paragrafos: [
+          "Os dados da Marins Engenharia não trazem as regras sobre animais de nenhum prédio. Essas regras ficam na convenção e no regimento interno de cada condomínio.",
+          "A foto deste texto mostra um hall de prédio da Marins. Hoje, o único empreendimento com apartamentos à venda é o Edifício Trentino, na Rua Padre Teixeira, 1456, com unidades de 2 dormitórios (1 suíte) e 64,52 m². Para saber das regras do condomínio, fale com o time de vendas."
+        ],
+        bullets: [],
+        callout: null
+      }
+    ],
+    tabela: {
+      titulo: "Animais em condomínio: o que verificar",
+      colunas: ["Ponto", "O que conferir", "Onde buscar"],
+      linhas: [
+        ["Regras gerais", "O que é permitido e o que é proibido", "Convenção e regimento interno"],
+        ["Áreas comuns", "Como o animal circula e quem limpa", "Regimento interno"],
+        ["Barulho", "Como o condomínio trata as queixas", "Regimento e administração"],
+        ["Apartamento", "Piso, espaço e proteção da sacada", "Visita ao imóvel"],
+        ["Passeio", "Espaço próximo para caminhar", "Visita à região"]
+      ],
+      destaque: null
+    },
+    faq: [
+      { p: "O condomínio pode proibir animais?",
+        r: "As regras constam na convenção e no regimento interno do prédio. Leia esses documentos antes de comprar e, em caso de dúvida, consulte um profissional de confiança." },
+      { p: "Posso circular com meu animal nas áreas comuns?",
+        r: "Em geral, o regimento define como. Muitos pedem guia ou colo e o uso de determinado elevador. Confirme no texto do seu prédio." },
+      { p: "Quem limpa a sujeira do animal em área comum?",
+        r: "Em regra, o tutor. O regimento interno costuma tratar do assunto." },
+      { p: "E se o animal incomodar os vizinhos com barulho?",
+        r: "Comece pela conversa. Se não resolver, leve o caso à administração, que age conforme o regimento." },
+      { p: "Posso falar com a Marins sobre o Trentino?",
+        r: "Sim. O time de vendas responde pelo WhatsApp (16) 99766-7976 ou pelo e-mail vendas@marinsengenharia.com.br." }
+    ],
+    cta: {
+      titulo: "Tire dúvidas sobre o apartamento",
+      texto: "Fale com o time de vendas da Marins Engenharia para conhecer os apartamentos e as plantas disponíveis em São Carlos."
+    },
+    fontes: []
+  },
+
+  {
     id: "primeiro-imovel-por-onde-comecar-sao-carlos",
     data: "4 de dezembro de 2026",
     foto: "assets/img/blog/primeiro-imovel-por-onde-comecar.webp",
