@@ -7,6 +7,120 @@
    ============================================================ */
 const BLOG = [
   {
+    id: "cooktop-eletrico-fogao-sao-carlos",
+    data: "9 de dezembro de 2026",
+    foto: "assets/img/blog/cooktop-eletrico-fogao-cozinha.webp",
+    fotoMini: "assets/img/blog/cooktop-eletrico-fogao-cozinha-mini.webp",
+    alt: "Cozinha de apartamento do Edifício Ferretto, da Marins Engenharia, com cooktop elétrico, coifa e balcão americano",
+    titulo: "Cooktop elétrico ou fogão em apartamento em São Carlos",
+    resumo: "Como o cooktop elétrico e o fogão funcionam em uma cozinha de apartamento, o que muda na rotina e o que conferir antes de comprar.",
+    seo: {
+      kw: "cooktop elétrico ou fogão em apartamento em São Carlos",
+      meta: "Cooktop elétrico ou fogão em apartamento em São Carlos: como cada um funciona, o que muda na cozinha e o que conferir antes de comprar.",
+      categoria: "Morar em condomínio",
+      leitura: "4 min de leitura",
+      atualizado: "Atualizado em 9 de dezembro de 2026"
+    },
+    resumoRapido: "O cooktop é uma superfície de cozimento embutida na bancada, e o do tipo elétrico funciona com energia da tomada. O fogão é um equipamento independente, em geral ligado ao gás. A cozinha é projetada para um dos dois, então vale conferir o ponto de gás ou de energia, a coifa e as regras do condomínio antes de decidir.",
+    intro: "Na hora de escolher um apartamento, a cozinha pesa mais do que parece. Algumas são pensadas para fogão, outras para cooktop elétrico embutido na bancada. Este texto explica, de forma geral, como cada opção funciona e o que observar na visita.",
+    secoes: [
+      {
+        titulo: "O que é cada equipamento",
+        paragrafos: [
+          "O fogão é um equipamento independente, com queimadores e, em geral, forno. Ele fica no chão, encostado na parede ou entre armários, e costuma usar gás.",
+          "O cooktop é só a parte de cima: uma superfície de cozimento embutida na bancada. Existem modelos a gás e modelos elétricos. Nos elétricos, não há chama nem botijão, e o equipamento depende de um ponto de energia na cozinha."
+        ],
+        bullets: [],
+        callout: null
+      },
+      {
+        titulo: "O que muda na rotina",
+        paragrafos: [
+          "A diferença aparece no uso e na limpeza. Veja o que costuma pesar em cada caso."
+        ],
+        bullets: [
+          "Cooktop elétrico: a superfície é lisa e a limpeza costuma ser mais simples.",
+          "Cooktop elétrico: depende de energia, então o cozimento para se faltar luz.",
+          "Fogão: dá para cozinhar com chama e, quando tem forno, assar no mesmo equipamento.",
+          "Fogão: pede gás, seja encanado ou de botijão, e espaço no chão da cozinha.",
+          "Cooktop: libera o espaço abaixo da bancada para gavetas ou um forno separado."
+        ],
+        callout: null
+      },
+      {
+        titulo: "Panelas e utensílios",
+        paragrafos: [
+          "Cada tipo de cooktop elétrico trata o calor de um jeito, e nem toda panela rende bem em todos. Antes de comprar o jogo de panelas, leia as orientações do fabricante do equipamento.",
+          "No fogão a gás, a escolha de panelas costuma ser mais livre. Mesmo assim, o tamanho da trempe e dos queimadores limita o diâmetro das panelas."
+        ],
+        bullets: [],
+        callout: { tipo: "info", texto: "Instalação, troca e manutenção do equipamento, seja a gás ou elétrico, devem ser feitas por profissional habilitado." }
+      },
+      {
+        titulo: "Coifa, ventilação e bancada",
+        paragrafos: [
+          "Com qualquer equipamento, a cozinha precisa tirar o calor e o cheiro do cozimento. Confira se há coifa ou ponto para instalá-la e por onde ela descarrega o ar.",
+          "Veja também a altura e o material da bancada. O cooktop é embutido, e o recorte da bancada é feito para um tamanho de equipamento. Trocar por um modelo maior ou menor pode exigir ajuste."
+        ],
+        bullets: [],
+        callout: null
+      },
+      {
+        titulo: "O que conferir antes de comprar",
+        paragrafos: [
+          "Leve esta lista para a visita e para a conversa com a construtora ou com a administração."
+        ],
+        bullets: [
+          "A cozinha tem ponto de gás, ponto elétrico para cooktop ou os dois?",
+          "O cooktop já vem instalado ou é preciso comprá-lo?",
+          "Se houver troca de equipamento, o que o regimento do condomínio exige?",
+          "Onde ficam as tomadas e se há coifa ou espaço para ela.",
+          "Se a instalação elétrica comporta o equipamento que você pretende usar."
+        ],
+        callout: null
+      },
+      {
+        titulo: "O que os prédios da Marins informam",
+        paragrafos: [
+          "Nos dados da Marins Engenharia, as cozinhas dos edifícios Trivoli, Trento e Ferretto são descritas com cooktop elétrico Tramontina. A foto deste texto mostra a cozinha do Edifício Ferretto, na Rua Riachuelo, 907, com cooktop, coifa e balcão americano.",
+          "O Edifício Turim, na Rua São Joaquim, 1885, é descrito com cozinha com gás encanado. Esses edifícios já estão vendidos. Hoje, o único empreendimento com apartamentos à venda é o Edifício Trentino, na Rua Padre Teixeira, 1456, cuja descrição fala apenas em cozinha. Para saber como é a cozinha e quais equipamentos acompanham o apartamento, fale com o time de vendas."
+        ],
+        bullets: [],
+        callout: null
+      }
+    ],
+    tabela: {
+      titulo: "Cooktop elétrico e fogão lado a lado",
+      colunas: ["Ponto", "Cooktop elétrico", "Fogão"],
+      linhas: [
+        ["Fonte de energia", "Energia elétrica", "Em geral, gás"],
+        ["Instalação", "Embutido na bancada", "Equipamento independente"],
+        ["Limpeza", "Superfície lisa", "Trempe e queimadores removíveis"],
+        ["Espaço", "Libera a área abaixo da bancada", "Ocupa um vão no chão"],
+        ["O que confirmar", "Ponto elétrico e recorte da bancada", "Ponto de gás e ventilação"]
+      ],
+      destaque: null
+    },
+    faq: [
+      { p: "Cooktop elétrico é melhor que fogão?",
+        r: "Depende da rotina. O cooktop tem limpeza simples e libera espaço, e o fogão permite cozinhar com chama e costuma incluir forno. Pese o que você mais usa." },
+      { p: "Posso trocar o cooktop por um fogão a gás?",
+        r: "Pode exigir ponto de gás, adaptação da cozinha e autorização do condomínio. Consulte o regimento e um profissional habilitado antes de mudar." },
+      { p: "Preciso de coifa com cooktop elétrico?",
+        r: "A cozinha precisa de um jeito de tirar calor e cheiro. Confira se o apartamento tem coifa ou espaço para instalá-la." },
+      { p: "Qualquer panela serve no cooktop elétrico?",
+        r: "Nem sempre. Siga as orientações do fabricante do equipamento sobre o tipo e o tamanho das panelas." },
+      { p: "Posso falar com a Marins sobre o Trentino?",
+        r: "Sim. O time de vendas responde pelo WhatsApp (16) 99766-7976 ou pelo e-mail vendas@marinsengenharia.com.br." }
+    ],
+    cta: {
+      titulo: "Tire dúvidas sobre o apartamento",
+      texto: "Fale com o time de vendas da Marins Engenharia para conhecer os apartamentos e as plantas disponíveis em São Carlos."
+    },
+    fontes: []
+  },
+
+  {
     id: "animais-de-estimacao-condominio-sao-carlos",
     data: "7 de dezembro de 2026",
     foto: "assets/img/blog/animais-estimacao-condominio.jpg",
