@@ -7,6 +7,115 @@
    ============================================================ */
 const BLOG = [
   {
+    id: "comprar-imovel-filho-estudar-sao-carlos",
+    data: "11 de dezembro de 2026",
+    foto: "assets/img/blog/comprar-imovel-filho-estudar-fachada.webp",
+    fotoMini: "assets/img/blog/comprar-imovel-filho-estudar-fachada-mini.webp",
+    alt: "Fachada do Edifício Turim, na Rua São Joaquim, 1885, vista de baixo, com janelas, faixa de vidro e céu azul",
+    titulo: "Comprar imóvel para o filho estudar em São Carlos",
+    resumo: "O que a família deve pensar antes de comprar um apartamento para o filho estudar fora: contas, documentos, regras do prédio e o uso do imóvel depois.",
+    seo: {
+      kw: "comprar imóvel para o filho estudar em São Carlos",
+      meta: "Comprar imóvel para o filho estudar em São Carlos: o que a família deve avaliar em custos, documentos, regras do prédio e uso futuro do apartamento.",
+      categoria: "Compra de imóvel",
+      leitura: "4 min de leitura",
+      atualizado: "Atualizado em 11 de dezembro de 2026"
+    },
+    resumoRapido: "Comprar um apartamento para o filho estudar é uma decisão da família, não só do estudante. Vale somar as despesas mensais, definir quem assina e quem responde pelo imóvel, ler as regras do condomínio e pensar no que será feito com o apartamento quando os estudos terminarem.",
+    intro: "Muitas famílias que moram em outra cidade consideram comprar um apartamento para o filho estudar em São Carlos, em vez de pagar aluguel durante a graduação. Este texto reúne o que costuma pesar nessa decisão, de forma geral e sem prometer retorno.",
+    secoes: [
+      {
+        titulo: "Comece pelo tempo e pelo orçamento",
+        paragrafos: [
+          "Antes de olhar apartamentos, a família precisa responder a duas perguntas: por quanto tempo o imóvel será usado para estudo e quanto cabe no orçamento, somando a compra e as despesas de todo mês.",
+          "O aluguel dá flexibilidade se o curso for curto ou se houver chance de o estudante mudar de cidade. A compra faz mais sentido quando a família já pretende manter o imóvel por mais tempo."
+        ],
+        bullets: [],
+        callout: null
+      },
+      {
+        titulo: "Quem compra e em nome de quem",
+        paragrafos: [
+          "O comprador é quem assina a escritura e responde pelo imóvel. Em geral, a família decide em nome de quem o apartamento ficará e quem acompanhará o pagamento, as contas e as decisões do condomínio.",
+          "Se o estudante for menor de idade, a compra envolve regras próprias. Converse com um advogado ou com o cartório antes de fechar negócio, para saber o que precisa ser feito."
+        ],
+        bullets: [],
+        callout: { tipo: "alerta", texto: "Dúvidas sobre quem pode assinar e em nome de quem registrar o imóvel devem ser tiradas com um profissional habilitado, não só com a construtora." }
+      },
+      {
+        titulo: "A conta mensal",
+        paragrafos: [
+          "Além do pagamento do imóvel, entram despesas fixas que continuam depois da compra. Some tudo antes de decidir."
+        ],
+        bullets: [
+          "Condomínio, que é rateado entre os moradores e varia conforme o prédio.",
+          "IPTU, cobrado pela prefeitura sobre o imóvel.",
+          "Energia, água, internet e, se houver, gás.",
+          "Mobília e eletrodomésticos básicos, se o apartamento for entregue vazio.",
+          "Manutenção e pequenos reparos ao longo dos anos."
+        ],
+        callout: null
+      },
+      {
+        titulo: "Escolha o apartamento pela rotina do estudante",
+        paragrafos: [
+          "O estudante vai usar o apartamento para dormir, comer e estudar. Por isso, a planta bem aproveitada pesa mais do que a metragem. Veja se há espaço para uma mesa de estudo, luz natural, tomada e ventilação.",
+          "Pense também no trajeto até a aula e nos serviços do dia a dia, como mercado e farmácia. Um apartamento fácil de chegar a pé reduz gasto e tempo no deslocamento."
+        ],
+        bullets: [],
+        callout: null
+      },
+      {
+        titulo: "Regras do prédio e uso futuro",
+        paragrafos: [
+          "Leia a convenção e o regimento do condomínio. Eles tratam de visitas, barulho, uso das áreas comuns e, em muitos casos, de locação. Se a família pensa em alugar o apartamento depois da formatura, confirme o que é permitido.",
+          "Um imóvel com planta simples, boa localização e documentação em dia costuma ser mais fácil de alugar ou vender, mas isso não é garantia de retorno ou de valorização."
+        ],
+        bullets: [],
+        callout: null
+      },
+      {
+        titulo: "O que a Marins informa",
+        paragrafos: [
+          "Segundo os dados da Marins Engenharia, o único empreendimento com apartamentos à venda hoje é o Edifício Trentino, na Rua Padre Teixeira, 1456. Os apartamentos têm 64,52 m², com dois dormitórios, sendo uma suíte, sala com dois ambientes, cozinha, área de serviço e varanda gourmet.",
+          "A foto deste texto mostra a fachada do Edifício Turim, na Rua São Joaquim, 1885, que já está vendido. Para saber quais unidades do Trentino estão disponíveis, fale com o time de vendas."
+        ],
+        bullets: [],
+        callout: null
+      }
+    ],
+    tabela: {
+      titulo: "O que a família deve decidir antes de comprar",
+      colunas: ["Ponto", "O que decidir", "Por quê"],
+      linhas: [
+        ["Tempo de uso", "Quantos anos o imóvel servirá ao estudo", "Define se compra ou aluguel cabe melhor"],
+        ["Titularidade", "Em nome de quem fica o imóvel", "Quem assina responde pelo apartamento"],
+        ["Conta mensal", "Condomínio, IPTU, energia, água e internet", "Gasto fixo que continua depois da compra"],
+        ["Rotina", "Trajeto até a aula e espaço de estudo", "O apartamento é também lugar de estudar"],
+        ["Uso futuro", "Morar, alugar ou vender depois", "A convenção pode limitar a locação"]
+      ],
+      destaque: null
+    },
+    faq: [
+      { p: "Vale mais a pena comprar ou alugar para o filho estudar?",
+        r: "Depende do tempo de estudo e do orçamento da família. O aluguel é mais flexível, e a compra faz sentido para quem pretende manter o imóvel. Nenhuma das duas opções garante retorno." },
+      { p: "O imóvel pode ficar no nome do filho?",
+        r: "Pode, mas as regras mudam se ele for menor de idade. Procure um advogado ou o cartório para saber como proceder." },
+      { p: "Posso alugar o apartamento depois da formatura?",
+        r: "Em geral sim, mas confira a convenção do condomínio, que pode ter regras sobre locação." },
+      { p: "O estudante precisa de vaga de garagem?",
+        r: "Depende do meio de transporte. Se ele não vai ter carro, a vaga pode ser dispensável agora, mas pesar numa futura venda ou locação." },
+      { p: "Como falar com a Marins sobre o Trentino?",
+        r: "O time de vendas responde pelo WhatsApp (16) 99766-7976 ou pelo e-mail vendas@marinsengenharia.com.br." }
+    ],
+    cta: {
+      titulo: "Conheça o Edifício Trentino",
+      texto: "Fale com o time de vendas da Marins Engenharia para saber quais apartamentos estão disponíveis em São Carlos."
+    },
+    fontes: []
+  },
+
+  {
     id: "cooktop-eletrico-fogao-sao-carlos",
     data: "9 de dezembro de 2026",
     foto: "assets/img/blog/cooktop-eletrico-fogao-cozinha.webp",
