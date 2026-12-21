@@ -278,7 +278,7 @@ const EMPREENDIMENTOS = [
     dorms: "2 dormitórios (1 suíte)",
     detalhes: "02 dormitórios (sendo 01 suíte), ambos banheiros com box, sala dois ambientes, cozinha, área de serviço e varanda gourmet.",
     endereco: "Rua Padre Teixeira, 1456",
-    plantas: ["Apto 12 — 64,52 m²", "Apto 41 — 64,52 m²", "Varanda gourmet", "Hall de entrada", "Área comum"]
+    plantas: ["Planta de 64,52 m²", "Apto 41 — 64,52 m²", "Varanda gourmet", "Hall de entrada", "Área comum"]
   },
   {
     id: "turim",
