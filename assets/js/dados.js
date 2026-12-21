@@ -265,7 +265,7 @@ const EMPREENDIMENTOS = [
     nome: "Edifício Trentino",
     // único empreendimento com apartamentos à venda
     disponiveis: [
-      { andar: "1º andar", aptos: ["12", "13", "14"] },
+      { andar: "1º andar", aptos: ["13", "14"] },
       { andar: "2º andar", aptos: ["22", "24"] },
       { andar: "4º andar", aptos: ["42", "44"] },
       { andar: "6º andar", aptos: ["62"] }
