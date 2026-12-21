@@ -502,7 +502,8 @@ const encher = (id, html) => { const el = document.getElementById(id); if(el) el
 function montarApresentacao(){
   const raiz = document.getElementById("apresentacao-marins");
   if(!raiz) return;
-  raiz.innerHTML = `<div class="apresentacao__janela" aria-roledescription="carrossel" aria-label="Sobre a Marins">
+  raiz.innerHTML = `<div class="apresentacao__palco">
+    <div class="apresentacao__janela" aria-roledescription="carrossel" aria-label="Sobre a Marins">
     ${HERO.map((s, i) => `<article class="apresentacao__item" role="group" aria-roledescription="slide" aria-label="${i+1} de ${HERO.length}">
       <picture class="apresentacao__foto">
         ${s.fotoDesktop ? `<source media="(min-width:961px)" srcset="${esc(s.fotoDesktop)}">` : ""}
@@ -514,10 +515,11 @@ function montarApresentacao(){
         <a class="btn btn--linha" href="${esc(s.href)}">${esc(s.botao)} <span aria-hidden="true">↗</span></a>
       </div>
     </article>`).join("")}</div>
+    <button type="button" class="apresentacao__seta apresentacao__seta--esq" data-passo="-1" aria-label="Informação anterior">←</button>
+    <button type="button" class="apresentacao__seta apresentacao__seta--dir" data-passo="1" aria-label="Próxima informação">→</button>
+    </div>
     <div class="apresentacao__controles">
-      <button type="button" data-passo="-1" aria-label="Informação anterior">←</button>
-      <div class="apresentacao__pontos">${HERO.map((_,i)=>`<button type="button" data-slide="${i}" aria-label="Ver informação ${i+1}"></button>`).join("")}</div>
-      <button type="button" data-passo="1" aria-label="Próxima informação">→</button>
+      <div class="apresentacao__barra">${HERO.map((_,i)=>`<button type="button" data-slide="${i}" aria-label="Ver informação ${i+1}"><span class="apresentacao__carga"></span></button>`).join("")}</div>
       <button type="button" class="apresentacao__pausa" aria-label="Pausar troca automática">Pausar</button>
     </div>`;
   const cards = [...raiz.querySelectorAll(".apresentacao__item")];
@@ -528,10 +530,39 @@ function montarApresentacao(){
   desktop.addEventListener("change", descrever); descrever();
   let atual = 0, animando = false, pausado = reduz.matches, visivel = false, timer;
   const pausa = raiz.querySelector(".apresentacao__pausa");
-  const parar = () => clearTimeout(timer);
+
+  /* A barra embaixo é o relógio da troca automática, visível. Cada
+     segmento é um slide: os já vistos ficam cheios, o atual enche em
+     DWELL ms e os seguintes ficam vazios. A animação usa o mesmo
+     tempo do setTimeout, então o que a pessoa vê é o que vai
+     acontecer. Parou o relógio, para a barra junto. */
+  const DWELL = 7000;
+  const cargas = [...raiz.querySelectorAll(".apresentacao__carga")];
+  let enchendo = null;
+  /* Redesenha a barra para o slide atual: anteriores cheios, atual e
+     seguintes vazios. Só é chamada quando o slide muda. */
+  const pintarBarra = () => {
+    if(enchendo){ enchendo.cancel(); enchendo = null; }
+    cargas.forEach((c, i) => { c.style.transform = i < atual ? "scaleX(1)" : "scaleX(0)"; });
+  };
+  const encherBarra = () => {
+    pintarBarra();
+    const alvo = cargas[atual];
+    if(!alvo) return;
+    if(reduz.matches){ alvo.style.transform = "scaleX(1)"; return; }
+    enchendo = alvo.animate(
+      [{ transform:"scaleX(0)" }, { transform:"scaleX(1)" }],
+      { duration: DWELL, easing:"linear", fill:"forwards" });
+  };
+
+  const parar = () => { clearTimeout(timer); if(enchendo) enchendo.pause(); };
   const agendar = () => {
     parar();
-    if(!pausado && visivel && !document.hidden && !(raiz.contains(document.activeElement) && document.activeElement.matches(":focus-visible"))) timer = setTimeout(()=>mover(atual+1,1),7000);
+    if(!pausado && visivel && !document.hidden && !(raiz.contains(document.activeElement) && document.activeElement.matches(":focus-visible"))){
+      timer = setTimeout(()=>mover(atual+1,1), DWELL);
+      encherBarra();
+    }
+    // pausado: parar() já congelou a barra onde ela estava, de propósito
   };
   function estado(){
     cards.forEach((card,i)=>{card.style.visibility=i===atual?"visible":"hidden";card.inert=i!==atual;card.setAttribute("aria-hidden",String(i!==atual));});
@@ -543,7 +574,7 @@ function montarApresentacao(){
     const proximo=(destino+cards.length)%cards.length;
     if(animando || proximo===atual) return;
     parar(); animando=true;
-    const anterior=cards[atual]; atual=proximo; estado();
+    const anterior=cards[atual]; atual=proximo; pintarBarra(); estado();
     if(!reduz.matches){
       anterior.style.visibility="visible";
       const opcoes={duration:800,easing:"cubic-bezier(.22,.61,.36,1)"};
@@ -1024,12 +1055,16 @@ function ligarLupa(escopo, fotos){
 
 /* Navegação móvel dos prédios: gesto nativo, encaixe e botões opcionais. */
 function ligarTrilhos(){
-  document.querySelectorAll("#trilho-vendas, #trilho-outros, #grade-edificios").forEach(trilho => {
+  document.querySelectorAll("#trilho-vendas, #trilho-outros, #grade-edificios, #grade-blog-home").forEach(trilho => {
     const cards = [...trilho.children];
     if(!cards.length) return;
+    // o trilho do blog arrasta textos, não prédios; o leitor de tela precisa ouvir isso
+    const rot = trilho.dataset.item === "texto"
+      ? { anterior: "Texto anterior", proximo: "Próximo texto" }
+      : { anterior: "Prédio anterior", proximo: "Próximo prédio" };
     const controles = document.createElement("div");
     controles.className = "trilho-controles";
-    controles.innerHTML = `<button type="button" aria-label="Prédio anterior">←</button><span></span><button type="button" aria-label="Próximo prédio">→</button>`;
+    controles.innerHTML = `<button type="button" aria-label="${rot.anterior}">←</button><span></span><button type="button" aria-label="${rot.proximo}">→</button>`;
     trilho.after(controles);
     const [anterior, proximo] = controles.querySelectorAll("button");
     let atual = 0;
