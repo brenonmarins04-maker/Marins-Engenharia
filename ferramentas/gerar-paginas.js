@@ -269,4 +269,31 @@ Disallow: /ferramentas/
 Sitemap: ${SITE}/sitemap.xml
 `);
 
+/* ---------- últimos posts, para a seção de blog da home ----------
+   A home é metade do tráfego do site e não linkava para o blog.
+   blog.js tem 286 KB; carregar tudo lá só para três cartões seria
+   desperdício, então este arquivo leva apenas o necessário.
+   É gerado, está no .gitignore, e a home não quebra sem ele.     */
+const MESES_PT = ["janeiro","fevereiro","março","abril","maio","junho",
+                  "julho","agosto","setembro","outubro","novembro","dezembro"];
+const dataDoPost = p => {
+  const m = String(p.data || "").match(/(\d+) de (\S+) de (\d+)/);
+  return m ? new Date(+m[3], MESES_PT.indexOf(m[2].toLowerCase()), +m[1]) : new Date(0);
+};
+const recentes = [...BLOG]
+  .sort((a, b) => dataDoPost(b) - dataDoPost(a))
+  .slice(0, 3)
+  .map(p => ({
+    id: p.id, titulo: p.titulo, resumo: p.resumo, data: p.data,
+    foto: p.fotoMini || p.foto, alt: p.alt || p.titulo
+  }));
+
+fs.writeFileSync(
+  path.join(RAIZ, "assets/js/blog-recentes.js"),
+  `/* GERADO por ferramentas/gerar-paginas.js — não edite à mão. */\n` +
+  `const BLOG_RECENTES = ${JSON.stringify(recentes, null, 2)};\n`,
+  "utf8"
+);
+console.log("  assets/js/blog-recentes.js");
+
 console.log(`\n${EMPREENDIMENTOS.length} edifícios, ${BLOG.length} textos, ${enderecos.length} endereços no sitemap.`);

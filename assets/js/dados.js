@@ -63,7 +63,7 @@ const HERO = [
   },
   {
     foto: "assets/img/predios/trivoli-fachada.jpg",
-    fotoDesktop: "assets/img/predios/fachada-banner-desktop.png",
+    fotoDesktop: "assets/img/predios/fachada-banner-desktop.webp",
     altDesktop: "Fachada de edifício da Marins Engenharia vista da rua",
     alt: "Fachada do Edifício Trivoli, na Rua São Joaquim",
     titulo: "Entregas com *até 4 meses* de antecedência.",
@@ -154,6 +154,16 @@ const TEXTOS = {
     botao: "Ver no Airbnb",
     verUnidades: "Ver apartamentos no AirBnB",
     fotoCartao: "Foto do apartamento"
+  },
+
+  /* Seção do blog na página inicial. Mostra os três textos mais
+     recentes, lidos de assets/js/blog-recentes.js, que o gerador
+     escreve. Sem esse arquivo a seção simplesmente não aparece. */
+  blogHome: {
+    rotulo: "Blog",
+    titulo: "Antes de comprar, vale ler",
+    texto: "Guias sobre documentos, custos e o que olhar em um apartamento em São Carlos.",
+    verTodos: "Ver todos os textos"
   },
 
   historia: {

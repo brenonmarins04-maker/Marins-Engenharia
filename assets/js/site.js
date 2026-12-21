@@ -698,6 +698,38 @@ function montarLocacao(){
   });
 }
 
+/* Três textos mais recentes na página inicial. Os dados vêm de
+   assets/js/blog-recentes.js, escrito pelo gerador. Se o arquivo não
+   estiver lá, a seção continua escondida e a home segue normal. */
+function montarBlogHome(){
+  const secao = document.getElementById("blog-home");
+  const alvo  = document.getElementById("grade-blog-home");
+  if(!secao || !alvo) return;
+  const posts = (typeof BLOG_RECENTES !== "undefined" && Array.isArray(BLOG_RECENTES))
+    ? BLOG_RECENTES : [];
+  if(!posts.length) return;
+
+  const B = TEXTOS.paginas.blog;
+  alvo.innerHTML = posts.map(post => {
+    const url = "/blog/" + encodeURIComponent(post.id);
+    return `
+      <article class="post">
+        <a class="post__foto-link" href="${url}" tabindex="-1">
+          ${post.foto
+            ? `<img class="post__foto" src="${esc(post.foto)}" alt="${esc(post.alt || post.titulo)}" loading="lazy">`
+            : ph("Foto do post — " + post.titulo, "post__foto")}
+        </a>
+        <div class="post__corpo">
+          <p class="post__data">${esc(post.data)}</p>
+          <h3><a href="${url}">${esc(post.titulo)}</a></h3>
+          <p class="post__resumo">${esc(post.resumo)}</p>
+          <a class="post__link" href="${url}">${esc(B.ler)}</a>
+        </div>
+      </article>`;
+  }).join("");
+  secao.hidden = false;
+}
+
 function montarBlog(){
   const alvo = document.getElementById("grade-blog");
   if(!alvo) return;
@@ -1030,6 +1062,7 @@ document.addEventListener("DOMContentLoaded", () => {
   montarEdificios();
   montarQuemSomos();
   montarLocacao();
+  montarBlogHome();
   montarBlog();
   montarPost();
   montarEmpreendimento();

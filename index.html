@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/marins-layout.css?v=20261221-2">
+<link rel="stylesheet" href="assets/css/marins-layout.css?v=20261221-3">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "GeneralContractor", "name": "Marins Engenharia Ltda.", "url": "https://www.marinsengenharia.com.br", "logo": "https://www.marinsengenharia.com.br/assets/img/logo-marins.png", "telephone": "+551633073606", "email": "vendas@marinsengenharia.com.br", "areaServed": {"@type": "City", "name": "São Carlos"}, "address": {"@type": "PostalAddress", "streetAddress": "Rua 28 de Setembro, 2882", "addressLocality": "São Carlos", "addressRegion": "SP", "addressCountry": "BR"}}</script>
 </head>
 <body class="home home--trentino">
@@ -70,6 +70,21 @@
       <h2 id="loc-titulo" class="h2--menor" data-t="locacao.titulo"></h2>
       <p class="aviso" data-t="locacao.aviso"></p>
       <a class="btn btn--amarelo" href="/locacao" data-t="locacao.verUnidades"></a>
+    </div>
+  </section>
+
+  <!-- últimos textos do blog; some sozinha se o gerador não tiver rodado -->
+  <section class="secao" id="blog-home" aria-labelledby="blog-home-titulo" hidden>
+    <div class="env">
+      <div class="cab">
+        <div>
+          <p class="rotulo" data-t="blogHome.rotulo"></p>
+          <h2 id="blog-home-titulo" data-t="blogHome.titulo"></h2>
+          <p data-t="blogHome.texto"></p>
+        </div>
+        <a class="btn btn--linha" href="/blog" data-t="blogHome.verTodos"></a>
+      </div>
+      <div class="grade-posts" id="grade-blog-home"></div>
     </div>
   </section>
 
@@ -142,8 +157,10 @@
   <span>WhatsApp</span>
 </a>
 
-<script src="assets/js/dados.js?v=20261221-2"></script>
-<script src="assets/js/galerias.js?v=20261221-2"></script>
-<script src="assets/js/site.js?v=20261221-2"></script>
+<script src="assets/js/dados.js?v=20261221-3"></script>
+<script src="assets/js/galerias.js?v=20261221-3"></script>
+<!-- gerado por ferramentas/gerar-paginas.js; a home funciona sem ele -->
+<script src="assets/js/blog-recentes.js?v=20261221-3" onerror="this.remove()"></script>
+<script src="assets/js/site.js?v=20261221-3"></script>
 </body>
 </html>

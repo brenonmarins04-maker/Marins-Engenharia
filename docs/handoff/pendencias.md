@@ -1,6 +1,6 @@
 # O que ficou em aberto
 
-Situação em 18 de novembro de 2026. Cada item traz o contexto, porque
+Situação em 21 de dezembro de 2026. Cada item traz o contexto, porque
 sem ele é fácil tomar a decisão errada.
 
 ## Precisa do usuário
@@ -21,11 +21,17 @@ claro se um dos dois banheiros do 64 m² é suíte. Enquanto não
 confirmar, o material diz "2 banheiros", sem afirmar suíte.
 
 ### Verificar os números institucionais
-A home exibe "100% no prazo", além de 11 prédios, 350 casas e 550
-famílias. **Esses números nunca foram verificados.** Enquanto não
-forem, não crie conteúdo novo que dependa de prazo de entrega ou que
-repita o "100%". O usuário já corrigiu conteúdo inventado antes e não
-quer que se repita.
+Conferido em 21/12/2026: os números citados antes neste arquivo ("100%
+no prazo", 11 prédios, 350 casas, 550 famílias) **não estão mais no
+site**. A home hoje exibe apenas "25 anos em São Carlos" e "Até 4
+meses de antecedência na entrega".
+
+O que continua sem verificação é o **"Até 4 meses de antecedência"**,
+que aparece em três lugares de `dados.js`: no carrossel do topo, no
+bloco de números da home e na página Quem Somos. **Essa afirmação
+nunca foi checada contra as obras.** Enquanto não for, não crie
+conteúdo novo que dependa de prazo de entrega. O usuário já corrigiu
+conteúdo inventado antes e não quer que se repita.
 
 ### Corrigir "Ferreto" na arte do Instagram
 Na carta do mapa do carrossel do Canva está escrito "Ferreto", com um
@@ -34,12 +40,18 @@ arte do Canva — o site está certo.
 
 ## Técnico
 
-### Analytics
-O site não tem nenhuma medição instalada. Sem isso não dá para
-responder se uma mudança melhorou ou piorou o tráfego — e essa pergunta
-já apareceu, quando a empresa estranhou a queda de alcance.
-Recomendação: Cloudflare Web Analytics, que é um script só, sem cookie
-e sem custo, e a hospedagem já é Cloudflare.
+### Analytics — já existe, ao contrário do que este arquivo dizia
+Corrigido em 21/12/2026. O **Cloudflare Web Analytics está ativo** no
+site. O beacon não aparece no repositório porque a Cloudflare o injeta
+na borda, o que explica por que ninguém lembrava dele.
+
+Onde ver: `dash.cloudflare.com` → **conta** (não o domínio) →
+*Analytics & Logs* → *Web Analytics*. O painel do domínio
+(*Analytics → Visitors*) é outro: mostra o tráfego somado, incluindo
+robôs, e não separa por página.
+
+Leitura de 30 dias até 21/12/2026: 6,19 mil visualizações no site,
+3,19 mil só na home. Detalhe em `docs/analise-trafego-2026-12.md`.
 
 ### Redirecionamento do domínio sem www
 `www.marinsengenharia.com.br` é o endereço oficial. Vale uma regra 301

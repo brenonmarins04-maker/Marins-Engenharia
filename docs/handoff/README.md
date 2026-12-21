@@ -15,7 +15,7 @@ dados, sem `npm install`.** Não existe `package.json`.
 
 - No ar: <https://www.marinsengenharia.com.br>
 - Repositório: <https://github.com/brenonmarins04-maker/Marins-Engenharia> (público, branch `main`)
-- Pasta neste computador: `C:\Users\breno\OneDrive\Desktop\marins-engenharia`
+- Pasta neste computador: `C:\Users\breno\OneDrive\Desktop\Engenharia\marins-engenharia`
 
 > **Não há Supabase neste projeto.** Nem Supabase, nem API, nem login,
 > nem backend de espécie alguma. Se a conversa citar Supabase, é de
@@ -24,7 +24,7 @@ dados, sem `npm install`.** Não existe `package.json`.
 ## Setup em 10 minutos
 
 1. **Abrir a pasta que já existe neste computador.** O repositório já
-   está clonado em `C:\Users\breno\OneDrive\Desktop\marins-engenharia`,
+   está clonado em `C:\Users\breno\OneDrive\Desktop\Engenharia\marins-engenharia`,
    com o histórico completo. Não clone de novo: a pasta local tem coisas
    que não vão para o Git (ver `projeto.md`, seção "O que não está no Git").
 

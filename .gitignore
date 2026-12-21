@@ -14,3 +14,6 @@
 # material de trabalho do marketing
 /ferramentas/marketing/saida/
 /ferramentas/marketing/fotos-obra/
+
+# gerado por ferramentas/gerar-paginas.js
+/assets/js/blog-recentes.js
