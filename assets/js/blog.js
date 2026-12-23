@@ -7,6 +7,124 @@
    ============================================================ */
 const BLOG = [
   {
+    id: "quanto-tempo-vender-apartamento-sao-carlos",
+    data: "23 de dezembro de 2026",
+    foto: "assets/img/blog/tempo-para-vender-apartamento.webp",
+    fotoMini: "assets/img/blog/tempo-para-vender-apartamento-mini.webp",
+    alt: "Fachada do Edifício Trivoli, da Marins Engenharia, na Rua São Joaquim, 2225, vista de baixo, com janelas envidraçadas e céu azul",
+    titulo: "Quanto tempo leva para vender um apartamento em São Carlos",
+    resumo: "O que costuma influenciar o prazo de venda de um apartamento: preço, estado do imóvel, documentos, divulgação e financiamento do comprador.",
+    seo: {
+      kw: "quanto tempo leva para vender um apartamento em São Carlos",
+      meta: "Quanto tempo leva para vender um apartamento em São Carlos: o que pesa no prazo, como preparar o imóvel e os documentos antes de anunciar.",
+      categoria: "Venda de imóvel",
+      leitura: "4 min de leitura",
+      atualizado: "Atualizado em 23 de dezembro de 2026"
+    },
+    resumoRapido: "Não existe um prazo fixo para vender um apartamento. O tempo depende do preço pedido, do estado do imóvel, da documentação em ordem, da divulgação e do tempo que o comprador leva para obter financiamento. Quem prepara esses pontos antes de anunciar costuma evitar atrasos.",
+    intro: "Quem decide vender um apartamento quer saber em quanto tempo o negócio será fechado. Não há resposta única, e qualquer número prometido sem conhecer o imóvel deve ser visto com cautela. Este texto explica o que costuma alongar ou encurtar a venda, sem citar prazos ou valores.",
+    secoes: [
+      {
+        titulo: "Por que não existe prazo certo",
+        paragrafos: [
+          "Cada apartamento tem um perfil de comprador diferente. O que atrai uma pessoa pode não interessar a outra, e a venda só acontece quando preço, condição do imóvel e necessidade do comprador se encontram.",
+          "Além disso, a venda tem etapas depois do acordo: documentos, avaliação do banco, escritura e registro. O prazo total soma o tempo de encontrar o comprador e o tempo de concluir essas etapas."
+        ],
+        bullets: [],
+        callout: null
+      },
+      {
+        titulo: "O preço pedido",
+        paragrafos: [
+          "O preço é, em geral, o ponto que mais pesa. Um valor muito acima do que o mercado aceita afasta visitas. Um valor muito abaixo pode vender rápido, mas com perda para o dono.",
+          "Para definir o preço, compare apartamentos parecidos no mesmo bairro, com metragem, andar, vaga e estado de conservação semelhantes. Uma avaliação feita por corretor ou profissional da área ajuda a ter uma referência."
+        ],
+        bullets: [],
+        callout: { tipo: "info", texto: "Preço de anúncio e preço de venda nem sempre coincidem. Esteja pronto para uma negociação." }
+      },
+      {
+        titulo: "O estado do imóvel",
+        paragrafos: [
+          "Um apartamento limpo, iluminado e com pequenos reparos feitos passa uma impressão melhor na visita. Pintura desgastada, vazamento, infiltração ou piso solto levam o comprador a pedir desconto ou a desistir.",
+          "Antes de anunciar, vale revisar o que é simples de resolver e ter à mão o que é de conhecimento do comprador, como as regras do condomínio e o valor mensal da taxa."
+        ],
+        bullets: [
+          "Revisar pintura, torneiras, tomadas e esquadrias.",
+          "Resolver sinais de umidade antes das visitas.",
+          "Deixar o ambiente organizado e com boa luz.",
+          "Ter fotos claras e atuais para o anúncio."
+        ],
+        callout: null
+      },
+      {
+        titulo: "Documentos em ordem",
+        paragrafos: [
+          "Documentação incompleta é uma das causas mais comuns de atraso. O comprador, e o banco quando há financiamento, vão pedir a matrícula do imóvel, a prova de que o condomínio e os impostos estão em dia e os documentos pessoais do vendedor.",
+          "Levantar esses papéis antes de anunciar encurta o tempo entre o acordo e a escritura. Se houver pendência, como dívida registrada ou falta de averbação, ela precisa ser resolvida antes."
+        ],
+        bullets: [],
+        callout: null
+      },
+      {
+        titulo: "Divulgação e visitas",
+        paragrafos: [
+          "Um anúncio com fotos boas, metragem, número de dormitórios, vagas e valor do condomínio atrai visitas mais qualificadas. Informação faltando gera perguntas repetidas e perda de interesse.",
+          "Seja flexível com horários de visita e responda rápido. Quem demora para responder costuma perder o interessado para outra opção."
+        ],
+        bullets: [],
+        callout: null
+      },
+      {
+        titulo: "Financiamento do comprador",
+        paragrafos: [
+          "Muitos compradores dependem de financiamento. Depois do acordo, o banco analisa o crédito do comprador e avalia o imóvel, e essas etapas levam um tempo que o vendedor não controla.",
+          "Por isso, o prazo entre a proposta aceita e o recebimento do valor pode ser maior do que o da negociação em si. Pergunte ao comprador em que fase está a aprovação do crédito."
+        ],
+        bullets: [],
+        callout: null
+      },
+      {
+        titulo: "O que a Marins informa",
+        paragrafos: [
+          "Este texto é uma orientação geral e não se refere a prazos de venda de nenhum empreendimento da Marins Engenharia. Segundo os dados da empresa, o único empreendimento com apartamentos à venda hoje é o Edifício Trentino, na Rua Padre Teixeira, 1456.",
+          "A foto mostra a fachada do Edifício Trivoli, na Rua São Joaquim, 2225, que já está vendido. Para saber quais unidades do Trentino estão disponíveis, fale com o time de vendas."
+        ],
+        bullets: [],
+        callout: null
+      }
+    ],
+    tabela: {
+      titulo: "O que influencia o prazo de venda",
+      colunas: ["Fator", "O que fazer", "Efeito no prazo"],
+      linhas: [
+        ["Preço", "Comparar com imóveis parecidos na região", "Preço fora do mercado alonga a venda"],
+        ["Estado do imóvel", "Fazer reparos simples antes das visitas", "Imóvel conservado negocia melhor"],
+        ["Documentos", "Reunir matrícula, certidões e comprovantes", "Papéis em ordem evitam atraso na escritura"],
+        ["Divulgação", "Anunciar com fotos e dados completos", "Atrai visitas mais qualificadas"],
+        ["Financiamento", "Acompanhar a aprovação do comprador", "A análise do banco leva tempo"]
+      ],
+      destaque: null
+    },
+    faq: [
+      { p: "Existe um prazo médio para vender um apartamento?",
+        r: "Não há prazo fixo. Ele varia conforme o preço, o estado do imóvel, a documentação e o perfil do comprador. Desconfie de quem promete prazo sem ver o apartamento." },
+      { p: "Baixar o preço acelera a venda?",
+        r: "Pode atrair mais interessados, mas deve ser uma decisão baseada na comparação com imóveis parecidos, e não só na pressa." },
+      { p: "O que mais atrasa a venda depois da proposta aceita?",
+        r: "Em geral, documentação pendente e a análise de crédito e de avaliação do imóvel pelo banco, quando o comprador financia." },
+      { p: "Preciso de corretor para vender?",
+        r: "Não é obrigatório, mas o corretor pode ajudar na avaliação, na divulgação e na organização dos documentos. Combine a comissão por escrito antes." },
+      { p: "Posso tirar dúvidas sobre apartamentos da Marins?",
+        r: "Sim. O time de vendas da Marins Engenharia, em São Carlos, responde pelo WhatsApp (16) 99766-7976 ou pelo e-mail vendas@marinsengenharia.com.br." }
+    ],
+    cta: {
+      titulo: "Conheça o Edifício Trentino",
+      texto: "Fale com o time de vendas da Marins Engenharia para saber quais apartamentos estão disponíveis em São Carlos."
+    },
+    fontes: []
+  },
+
+  {
     id: "comprar-imovel-filho-estudar-sao-carlos",
     data: "11 de dezembro de 2026",
     foto: "assets/img/blog/comprar-imovel-filho-estudar-fachada.webp",
