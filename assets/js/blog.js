@@ -7,6 +7,124 @@
    ============================================================ */
 const BLOG = [
   {
+    id: "avaliar-vizinhanca-antes-de-comprar-sao-carlos",
+    data: "25 de dezembro de 2026",
+    foto: "assets/img/blog/avaliar-vizinhanca-antes-de-comprar.webp",
+    fotoMini: "assets/img/blog/avaliar-vizinhanca-antes-de-comprar-mini.webp",
+    alt: "Vista do bairro a partir de uma janela de apartamento do Edifício Trieste, com telhados, árvores e prédios ao fundo",
+    titulo: "Como avaliar a vizinhança antes de comprar em São Carlos",
+    resumo: "O que observar no entorno de um apartamento antes de fechar a compra: rotina da rua, comércio, ruído, circulação e conversa com quem já mora lá.",
+    seo: {
+      kw: "como avaliar a vizinhança antes de comprar em São Carlos",
+      meta: "Como avaliar a vizinhança antes de comprar em São Carlos: o que observar na rua, em horários diferentes, e o que perguntar a quem já mora no prédio.",
+      categoria: "Compra de imóvel",
+      leitura: "4 min de leitura",
+      atualizado: "Atualizado em 25 de dezembro de 2026"
+    },
+    resumoRapido: "O apartamento é só parte da compra: o entorno também entra na rotina. Visite a região em dias e horários diferentes, observe o movimento, o barulho, o comércio e o trânsito, e converse com moradores do prédio e da rua. Uma visita rápida em horário calmo mostra pouco do dia a dia.",
+    intro: "Quem compra um apartamento escolhe também a rua, os vizinhos e o caminho de todos os dias. Planta e acabamento se conferem na visita, mas o entorno só se conhece com observação. Este texto reúne o que olhar, em que horários e o que perguntar, sem prometer nada sobre valorização.",
+    secoes: [
+      {
+        titulo: "Por que o entorno pesa na decisão",
+        paragrafos: [
+          "O apartamento se reforma, mas a vizinhança não. Barulho, trânsito e falta de serviços por perto são difíceis de mudar depois da compra, e afetam a rotina de quem mora e o interesse de quem vier a comprar ou alugar no futuro.",
+          "Por isso, vale tratar a avaliação do entorno como uma etapa da compra, tão importante quanto conferir documentos e metragem."
+        ],
+        bullets: [],
+        callout: null
+      },
+      {
+        titulo: "Visite em horários diferentes",
+        paragrafos: [
+          "Uma rua tranquila numa tarde de domingo pode ser movimentada em um dia útil. Passe pelo local de manhã, no fim da tarde e à noite, e em pelo menos um dia de semana e um de fim de semana.",
+          "Em cada visita, fique alguns minutos parado na calçada. Ouça os sons, observe quem passa e veja como é a circulação de carros e de pedestres."
+        ],
+        bullets: [
+          "Manhã: movimento de saída para o trabalho e para a escola.",
+          "Fim da tarde: trânsito, estacionamento e volta para casa.",
+          "Noite: iluminação, movimento de pessoas e barulho de bares ou comércio.",
+          "Fim de semana: eventos, feiras e uso da rua para lazer."
+        ],
+        callout: null
+      },
+      {
+        titulo: "O que observar na rua",
+        paragrafos: [
+          "Olhe o estado das calçadas, a iluminação pública, a limpeza e a conservação dos imóveis vizinhos. Esses sinais mostram o cuidado com a região.",
+          "Veja também como os carros estacionam, se há espaço para quem visita e se a entrada do prédio tem boa visibilidade da rua."
+        ],
+        bullets: [],
+        callout: { tipo: "info", texto: "Tire fotos e anote o que viu em cada horário. Depois de visitar três ou quatro opções, a memória mistura os detalhes." }
+      },
+      {
+        titulo: "Comércio, serviços e deslocamento",
+        paragrafos: [
+          "Liste o que você usa toda semana: mercado, farmácia, padaria, academia, escola, ponto de ônibus. Depois confira, a pé ou de carro, quanto tempo leva cada trajeto no horário em que você realmente faz.",
+          "Se você vai ao trabalho ou à faculdade todos os dias, faça o percurso completo uma vez no horário de pico antes de decidir."
+        ],
+        bullets: [],
+        callout: null
+      },
+      {
+        titulo: "Barulho e movimento",
+        paragrafos: [
+          "Perceba se há bares, obras, escolas, avenidas ou oficinas por perto. Ruído varia conforme o andar e a posição do apartamento, e uma janela voltada para a rua tem experiência diferente de uma voltada para o fundo.",
+          "Se possível, peça para ficar alguns minutos dentro do apartamento com as janelas abertas e depois fechadas, para comparar."
+        ],
+        bullets: [],
+        callout: null
+      },
+      {
+        titulo: "Converse com quem já mora lá",
+        paragrafos: [
+          "Moradores do prédio e da rua sabem o que a visita não mostra: alagamento em dia de chuva, falta de vaga, barulho em certos horários, segurança. Uma conversa curta na portaria ou na calçada costuma render informação útil.",
+          "Pergunte também sobre a administração do condomínio e sobre o convívio entre os vizinhos."
+        ],
+        bullets: [],
+        callout: null
+      },
+      {
+        titulo: "O que a Marins informa",
+        paragrafos: [
+          "Este texto é uma orientação geral. Segundo os dados da empresa, o único empreendimento da Marins Engenharia com apartamentos à venda hoje é o Edifício Trentino, na Rua Padre Teixeira, 1456.",
+          "A foto mostra a vista do bairro a partir de um apartamento do Edifício Trieste, na Rua Padre Teixeira, 1465, que já está vendido. Para conhecer o entorno do Trentino e os apartamentos disponíveis, fale com o time de vendas e visite o local."
+        ],
+        bullets: [],
+        callout: null
+      }
+    ],
+    tabela: {
+      titulo: "Roteiro de visita ao entorno",
+      colunas: ["O que conferir", "Como conferir", "Por que importa"],
+      linhas: [
+        ["Movimento da rua", "Visitar em horários e dias diferentes", "A rotina muda ao longo do dia"],
+        ["Barulho", "Ouvir da calçada e de dentro do apartamento", "Afeta o descanso e o home office"],
+        ["Serviços por perto", "Listar o que usa na semana e fazer o trajeto", "Define o tempo gasto no dia a dia"],
+        ["Conservação do local", "Olhar calçadas, iluminação e imóveis vizinhos", "Mostra o cuidado com a região"],
+        ["Experiência de moradores", "Conversar na portaria e na rua", "Revela o que a visita não mostra"]
+      ],
+      destaque: null
+    },
+    faq: [
+      { p: "Quantas vezes devo visitar a região antes de comprar?",
+        r: "Não há número fixo. O ideal é ir pelo menos em dois horários diferentes e em um dia de semana e um de fim de semana." },
+      { p: "Vale conversar com os moradores do prédio?",
+        r: "Sim. Quem mora no local conhece o dia a dia, como barulho, vagas e convívio, e costuma responder com franqueza se for abordado com educação." },
+      { p: "O entorno influencia a revenda ou a locação?",
+        r: "Pode influenciar, porque compradores e inquilinos também avaliam o entorno. Mas isso não garante valorização, e cada caso depende de vários fatores." },
+      { p: "Como avaliar o barulho de um apartamento?",
+        r: "Fique alguns minutos dentro dele, com janelas abertas e fechadas, e em horários diferentes. A posição do apartamento no prédio muda bastante o resultado." },
+      { p: "Posso tirar dúvidas sobre apartamentos da Marins?",
+        r: "Sim. O time de vendas da Marins Engenharia, em São Carlos, responde pelo WhatsApp (16) 99766-7976 ou pelo e-mail vendas@marinsengenharia.com.br." }
+    ],
+    cta: {
+      titulo: "Conheça o Edifício Trentino",
+      texto: "Fale com o time de vendas da Marins Engenharia para saber quais apartamentos estão disponíveis em São Carlos."
+    },
+    fontes: []
+  },
+
+  {
     id: "quanto-tempo-vender-apartamento-sao-carlos",
     data: "23 de dezembro de 2026",
     foto: "assets/img/blog/tempo-para-vender-apartamento.webp",
